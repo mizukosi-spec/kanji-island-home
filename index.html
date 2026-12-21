@@ -441,7 +441,7 @@ function startClassGate(){
  $('classLive').textContent='家庭版';
  if(isSelectable(state.active))renderHome();else renderProfiles();
 }
- 
+
 let renameIndex=null;
 function profileError(message){const el=$('profileStatus');if(el)el.textContent=message}
 function filterProfiles(value){const query=nameKey(value);for(const el of document.querySelectorAll('[data-player-index]'))el.hidden=!nameKey(profileName(Number(el.dataset.playerIndex))).includes(query)}
