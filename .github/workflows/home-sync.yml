@@ -70,6 +70,11 @@ jobs:
               return cut(s,'/* Firebase Realtime Database: only lesson state; never send learning records or names. */','</script>','')
 
           def kanji(s):
+              # Strip the school-only holiday gate and forced-update block before the unchanged safety checks.
+              if '<!-- school-holiday-gate v1.0: school pages only -->' in s:
+                  s=cut(s,'<!-- school-holiday-gate v1.0: school pages only -->','<meta name="viewport"','')
+              if '/* 学校版共通・強制自動更新 v1（家庭版URLでは実行しない） */' in s:
+                  s=cut(s,'/* 学校版共通・強制自動更新 v1（家庭版URLでは実行しない） */','</script>','')
               s=remove_firebase(s)
               s=cut(s,'// Lesson status is supplied only by Firebase.','let renameIndex=null;',"""// 家庭版：授業の承認・時間制限・学校の通信とは独立。
           function classCanLearn(){return true;}
@@ -168,6 +173,8 @@ jobs:
           FORBIDDEN=re.compile(r'firebase|classroom\.json|class-status\.json|teacher\.html|gh[pousr]_[A-Za-z0-9_]{30,}|github_pat_[A-Za-z0-9_]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AIzaSy[A-Za-z0-9_-]{20,}|https://mizukosi-spec\.github\.io/(?:kanji-island|aichi-adventure|shakai-tanken-lab)/',re.I)
           def validate(name,s):
               require(not FORBIDDEN.search(s), 'School configuration or restricted content in '+name)
+              if name=='index.html':
+                  require(not re.search(r'schoolHolidayGate|school-holiday-gate|installSchoolAutoUpdate|SchoolUpdateAllowed|school-update\.json',s,re.I), 'School gate or force-update code in '+name)
               chunks=[s] if name.endswith('.js') else re.findall(r'<script\b[^>]*>(.*?)</script>',s,re.S|re.I) if name.endswith('.html') else []
               with tempfile.TemporaryDirectory() as d:
                   js=Path(d)/'check.js'
