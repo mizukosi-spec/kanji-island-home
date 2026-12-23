@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>かんじワールド 家庭版</title>
-<meta name="kanji-world-release" content="120|1.20">
+<meta name="kanji-world-release" content="121|1.21">
 <style>
 :root{--ink:#253c39;--muted:#607773;--paper:#fcfbf5;--cream:#f2f0e5;--green:#2b7b62;--dark:#225447;--mint:#e5f0e5;--gold:#eebd58;--blue:#dceeea;--line:#dce2d5;--shadow:0 5px 18px #34584d12}
 *{box-sizing:border-box}body{margin:0;background:#e8eee5;color:var(--ink);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-weight:600}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:3px solid #e1a934;outline-offset:3px}button:hover{filter:brightness(.97)}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.55;transform:none}.shell{max-width:1440px;margin:auto;min-height:100vh;padding:18px 32px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0 18px;border-bottom:1px solid #cbdbcd}.brand{display:flex;gap:12px;align-items:center}.brand-icon{display:grid;place-items:center;width:48px;height:48px;background:#286a56;color:#fff;border-radius:14px;font-size:28px;box-shadow:0 3px #174b3b}.brand strong{font-size:24px;letter-spacing:.03em;display:block;line-height:1.25}.brand small{font-size:12px;color:var(--muted)}.topright{display:flex;gap:8px;align-items:center}.pill{background:var(--paper);padding:9px 14px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.pill strong{color:var(--green)}.tool{font-size:13px;color:var(--muted);padding:10px}.screen{margin-top:22px}.hero{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(0,1.5fr);gap:20px;align-items:stretch}.panel{background:var(--paper);border:1px solid #d9e2d6;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.panel-body{padding:22px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.1em;font-weight:800;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4}h2{font-size:24px}h3{font-size:17px}.sub{color:var(--muted);font-size:14px;line-height:1.7}.intro{margin:5px 0 15px}.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.menu-key{min-height:89px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:10px 11px;background:#f0f2ea;border:1px solid #dae2d6;border-radius:14px;box-shadow:0 3px #dce2d6;position:relative;overflow:hidden}.menu-key.primary{background:#e1efe1;border-color:#c9ddc8;box-shadow:0 3px #c9ddc8}.menu-key.primary:nth-child(2){background:#e9ebd9;border-color:#d1d9c5;box-shadow:0 3px #d1d9c5}.menu-key.primary:nth-child(3){background:#f5e8cb;border-color:#e8dbb8;box-shadow:0 3px #e8dbb8}.key-num{font-size:13px;display:grid;place-items:center;border-radius:7px;background:#fff9;color:var(--green);height:23px;min-width:25px;font-weight:900}.menu-key strong{line-height:1.35;font-size:16px}.menu-key small{font-size:11px;color:#527063}.bottom-key{margin-top:12px;width:100%;padding:12px;background:#f0f2ea;border:1px solid #dce2d6;border-radius:12px;color:var(--green);text-align:left}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px 13px}.map-head h2{font-size:22px}.map-wrap{background:#9dd4d5;position:relative;overflow:hidden;border-top:1px solid #c5dcd4;border-bottom:1px solid #b7d5cb;min-height:240px}.map-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.map-caption{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 22px}.progress{height:10px;border-radius:20px;background:#e3e8df;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#489475,#80ad76);transition:width .25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:16px;background:var(--paper);border-radius:16px;border:1px solid var(--line)}.stat small{color:var(--muted);font-size:12px}.stat b{display:block;font-size:27px;color:#255f4f;margin-top:3px}.stat b span{font-size:13px}.footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:17px 5px 0;align-items:center;gap:8px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.back{background:#f7f8f0;border:1px solid var(--line);border-radius:11px;padding:10px 14px;white-space:nowrap}.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.grade-card{padding:22px;text-align:left;border-radius:18px;background:#fcfbf5;border:1px solid var(--line);box-shadow:var(--shadow)}.grade-card.selected{border:2px solid var(--green);background:#edf4e9}.grade-card strong{font-size:26px;display:block;margin:8px 0}.grade-card .key-num{background:#e0eee1}.grade-card p{margin:10px 0 8px}.grade-card .progress{margin-top:15px}.quiz-wrap{max-width:1000px;margin:auto}.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:13px}.quiz-top .progress{flex:1}.quiz-card{padding:26px 35px;min-height:430px;text-align:center}.q-meta{color:#3f775f;font-size:14px}.sentence{font-size:clamp(26px,5vw,48px);line-height:1.65;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;margin:20px 0 22px;letter-spacing:.025em}.target{color:#23755a;display:inline-block;border-bottom:4px solid #4b9d78;padding:0 4px;line-height:1.28}.instruction{font-size:18px;color:var(--muted);margin:7px 0 12px}.choice-grid{max-width:650px;margin:15px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:flex;align-items:center;gap:12px;border:1px solid #d5e0d5;border-radius:13px;min-height:71px;background:#f4f5ed;padding:10px 14px;box-shadow:0 3px #dce3d7;text-align:left;font-size:clamp(20px,3vw,29px)}.choice .key-num{background:#e1e8dc;flex-shrink:0}.choice.right{background:#daf0dc;border-color:#77b489;box-shadow:0 3px #acd1ac}.choice.wrong{background:#f9edcf;border-color:#eac977;box-shadow:0 3px #eadcb6}.feedback{margin:14px auto 0;max-width:650px;padding:15px;background:#edf3e8;border-radius:12px;line-height:1.7}.feedback.bad{background:#f7efda}.feedback strong{font-size:21px}.big-btn{padding:14px 24px;border-radius:13px;background:var(--green);color:white;box-shadow:0 4px #1d5c49;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:12px}.big-btn .key-num{color:#fff;background:#ffffff33}.big-btn.secondary{background:#f2e8cf;color:#785c2c;box-shadow:0 4px #e2d4b0}.quiz-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.model-area{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:15px auto}.model{height:106px;width:106px;background:linear-gradient(90deg,transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),#fff;border:2px solid #a9c2ab;display:grid;place-items:center;font-family:"UD Digi Kyokasho NK-R","教科書体","Yu Mincho",serif;font-size:72px;line-height:1;color:#223d33}.notebook{background:#f6f1e0;border:1px solid #e8dec1;max-width:650px;margin:14px auto;padding:25px;border-radius:12px;color:#817542;font-size:16px;line-height:1.8}.result{text-align:center;padding:32px}.score{font-size:64px;color:#2e8769;font-weight:900;margin:12px 0}.score small{font-size:25px}.unlocked{margin:15px auto;padding:12px;background:#fff2d0;border-radius:12px;color:#856223;max-width:680px}.list-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.kanji-card{border:1px solid var(--line);border-radius:12px;background:#f9faf4;padding:11px 7px;text-align:center;min-height:100px}.kanji-card.mastered{background:#e1f0df;border-color:#98be99}.kanji-card .kanji{font:800 35px "UD Digi Kyokasho NK-R","Yu Gothic",sans-serif;display:block}.mini{font-size:11px;color:var(--muted);margin:3px 0}.dots{display:flex;gap:3px;justify-content:center;margin:4px 0}.dot{width:9px;height:9px;background:#dbe1d7;border-radius:50%}.dot.on{background:#3b9d75}.dot.write.on{background:#d59a41}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.tab{border:1px solid var(--line);background:#f2f4ec;border-radius:10px;padding:8px 13px}.tab.active{background:#2b7b62;color:#fff;border-color:#2b7b62}.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.record-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.record-row .progress{flex:1}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}.day{min-height:35px;display:grid;place-items:center;background:#edf0e8;border-radius:7px;font-size:12px}.day.did{background:#79b28b;color:#fff}.rewards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.reward{background:#eff1e9;padding:12px;border-radius:12px;border:1px solid #dce2d6;min-height:77px}.reward.on{background:#e4f1df;border-color:#b5d2ad}.reward strong{display:block;font-size:15px;margin:4px 0}.reward small{font-size:12px;color:var(--muted)}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.profile-btn{padding:23px 14px;text-align:left;background:#f9faf3;border:1px solid var(--line);border-radius:14px}.profile-btn b{display:block;font-size:22px;margin:8px 0}.rules{line-height:1.8;max-width:850px;margin:auto}.rules section{margin:18px 0}.rules ul{padding-left:23px}.notice{color:#986023;font-size:13px;padding:10px;background:#fff2dc;border-radius:10px;margin-top:10px}.hidden{display:none!important}.center{text-align:center}.summary-list{margin:14px auto;max-width:650px;display:grid;gap:5px;text-align:left}.summary-list div{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}@media(max-width:900px){.shell{padding:13px 16px}.hero{grid-template-columns:1fr 1.15fr;gap:12px}.panel-body{padding:16px}.menu-key{min-height:78px;padding:8px}.menu-key strong{font-size:13px}.menu-key small{font-size:10px}.map-head,.map-caption{padding:13px}.list-grid{grid-template-columns:repeat(6,1fr)}}@media(max-width:720px){.top{align-items:flex-start}.brand strong{font-size:19px}.brand-icon{width:39px;height:39px;font-size:23px}.brand small,.topright .tool{display:none}.pill{font-size:12px;padding:8px}.screen{margin-top:14px}.hero{grid-template-columns:1fr}.menu-key{min-height:77px}.menu-key strong{font-size:16px}.stats{gap:8px}.stat{padding:10px}.stat b{font-size:21px}.grade-grid,.profile-grid{grid-template-columns:repeat(3,1fr)}.grade-card{padding:11px}.grade-card strong{font-size:19px}.quiz-card{padding:16px 12px;min-height:0}.choice{padding:7px 8px;min-height:60px}.model{height:84px;width:84px;font-size:54px}.list-grid{grid-template-columns:repeat(4,1fr)}.record-grid{grid-template-columns:1fr}.rewards{grid-template-columns:repeat(2,1fr)}.map-wrap{min-height:0}.pagehead h1{font-size:22px}.footer{font-size:11px}.brand{gap:6px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -388,6 +389,128 @@ body{background:linear-gradient(160deg,#ddebeb 0%,#eef2e4 50%,#f7f1dc 100%);back
 .mus-room-card:focus-visible,.mus-card:focus-visible,.mus-filter:focus-visible,.mus-option:focus-visible{outline:3px solid #166e9d;outline-offset:2px}
 @media(max-width:580px){.mus-home{grid-template-columns:auto minmax(0,1fr)}.mus-home>button{grid-column:1/-1}.mus-room-grid,.mus-detail{grid-template-columns:1fr}.mus-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mus-options{grid-template-columns:1fr}.mus-variants{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Ver.1.21: only the learning screen uses the viewport workspace. */
+body.study-mode{--study-vh:100vh;--study-pad:clamp(160px,calc(var(--study-vh) - 330px),340px);overflow-anchor:none}
+@supports(height:100dvh){body.study-mode{--study-vh:100dvh}}
+/* root value is set from visualViewport; do not use a blanket transform/zoom. */
+body.study-mode{--study-vh:var(--study-real-vh,100vh)}
+@supports(height:100dvh){body.study-mode{--study-vh:var(--study-real-vh,100dvh)}}
+body.study-mode #appShell{max-width:1180px;min-height:0;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+body.study-mode #appShell>.top,body.study-mode #appShell>.footer{display:none}
+body.study-mode #screen{margin:0}
+.study-wrap{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-rows:44px minmax(0,1fr) auto;gap:7px;height:calc(var(--study-vh) - max(5px,env(safe-area-inset-top)) - max(7px,env(safe-area-inset-bottom)));min-height:440px;contain:layout;overflow-anchor:none}
+.study-wrap *{overflow-anchor:none}
+.study-top{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px}
+.study-top>.back{flex:none;min-height:44px;padding:7px 10px}
+.study-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;flex:1;min-width:0;font-size:14px}
+.study-progress>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.study-progress>b{white-space:nowrap;font-size:14px}.study-progress>.progress{grid-column:1/-1;height:6px;margin:0}
+.study-score{font-size:14px;white-space:nowrap;font-weight:800;color:#805d17}
+.study-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(84px,1fr) auto;align-items:stretch;gap:6px;padding:10px;min-height:0;border-radius:18px;overflow:visible}
+.study-prompt{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow-y:auto;text-align:center;padding:2px 4px;scrollbar-width:thin;overscroll-behavior:contain}
+.study-meta{display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+.study-meta img.hero-avatar{width:30px;height:30px;object-fit:contain}.study-meta .q-meta{font-size:14px}
+.study-prompt .sentence{font-size:clamp(22px,4.8vw,38px);line-height:1.45;letter-spacing:.015em;margin:5px 0;overflow-wrap:anywhere;word-break:normal;font-weight:800;flex:none}
+.study-prompt .target{border-bottom-width:3px}
+.study-prompt .instruction{font-size:clamp(13px,2.4vw,17px);line-height:1.4;margin:4px 0 0;flex:none}
+.study-prompt .word-pattern{font-size:clamp(25px,5vw,38px);line-height:1.25;margin:2px 0;flex:none}
+.study-answer{min-width:0;min-height:0;display:flex;justify-content:center;align-items:center}
+.study-kana{max-width:none;width:100%;display:grid;grid-template-rows:auto 17px auto 44px;gap:4px;align-items:center;margin:0}
+.study-kana .kana-slots{margin:0;min-height:35px;gap:3px;max-height:102px;overflow:auto;scrollbar-width:thin;padding:2px 0}
+.study-kana .kana-slot{min-width:clamp(23px,5.6vw,43px);height:clamp(30px,5vh,42px);font-size:clamp(24px,4.5vw,34px);padding:0 1px}
+.study-kana .kana-stage{margin:0;height:17px;font-size:12px;line-height:17px}
+.study-kana .kana-grid{width:min(100%,340px);max-width:none;gap:5px;margin:0 auto;padding:2px}
+.study-kana .kana-tile{height:clamp(44px,7.6vh,76px);font-size:clamp(25px,4.4vw,37px);min-height:44px;min-width:44px;box-shadow:0 2px #ceddcc}
+.study-kana .kana-key{top:3px;left:6px;font-size:11px}.study-kana .kana-char{line-height:1}
+.study-kana .kana-ops{margin:0;gap:5px;flex-wrap:nowrap;justify-content:center}
+.study-kana .kana-ops button{min-height:44px;padding:4px 8px;font-size:13px;white-space:nowrap;box-shadow:none}
+.study-kana .kana-ops kbd{font-size:10px}
+.study-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch;min-height:64px}
+.study-status{min-width:0;height:64px;border:1px solid #d9e2d6;border-radius:12px;padding:5px 9px;background:#f8faf4;display:flex;flex-direction:column;justify-content:center;text-align:left;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.study-status strong{font-size:clamp(14px,2.6vw,18px);line-height:1.25;color:#365b52}
+.study-status span{display:block;font-size:clamp(12px,2.3vw,15px);line-height:1.3;overflow-wrap:anywhere}
+.study-status.good{background:#e0f1e1;border-color:#84b88f}.study-status.bad{background:#fff0d8;border-color:#e8c27e}.study-status.bad strong{color:#795520}
+.study-bottom-actions{display:grid;grid-template-columns:auto auto;gap:6px;align-items:stretch}
+.study-wrap button{touch-action:manipulation;min-height:44px}
+.study-bottom-actions .big-btn,.study-bottom-actions .back{margin:0;padding:7px 12px;min-height:44px;white-space:nowrap;font-size:clamp(13px,2vw,17px);box-shadow:none}
+.study-bottom-actions .big-btn:disabled{opacity:.38}
+.study-hand-input{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:100%;max-width:680px;margin:0;min-height:0}
+.study-hand-input .hand-pad-wrap{width:min(100%,var(--study-pad));max-width:100%;flex:1 1 var(--study-pad);min-width:0;margin:0}
+.study-hand-input .hand-pad{width:100%;height:auto;aspect-ratio:1;max-width:var(--study-pad);margin:auto;box-shadow:0 2px #cbdcc9}
+.study-hand-tools{flex:0 0 145px;min-width:0;display:grid;gap:4px}
+.study-hand-tools .hand-buttons{display:grid;grid-template-columns:1fr;gap:4px;align-items:stretch}
+.study-hand-tools .hand-buttons button{min-height:44px;font-size:13px;padding:6px 5px;white-space:normal;box-shadow:none;line-height:1.2}
+.study-hand-tools .hand-message{font-size:12px;line-height:1.25;height:32px;min-height:32px;overflow:auto;margin:0;padding:1px}
+.study-hand-input .hand-meta{font-size:11px;padding-top:3px}
+.study-hand-review{width:100%;max-width:540px;text-align:center}
+.study-hand-review .hand-compare{margin:0 auto 4px;max-width:min(100%,400px);gap:8px}
+.study-hand-review .hw-model-box{width:100%;height:auto;aspect-ratio:1;max-width:clamp(78px,calc(var(--study-vh) - 300px),170px);margin:auto}
+.study-hand-review .hw-svg{width:100%;height:100%}
+.study-hand-review .hw-model-panel .hand-buttons{gap:4px}
+.study-hand-review .hand-buttons .back{min-height:44px;font-size:12px;padding:4px 7px}
+.study-hand-review .hand-celebrate{height:20px;line-height:20px;font-size:17px}
+.study-hand-review .quiz-actions{margin:4px 0;gap:4px}.study-hand-review .quiz-actions .big-btn{padding:7px 10px;font-size:14px;box-shadow:none}
+.study-hand-review .hand-practice-done{font-size:12px}
+.study-note{display:grid;gap:8px;width:min(100%,470px);align-items:center;text-align:center}
+.study-note-model{min-height:118px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:4px}
+.study-note-model .model{margin:0;width:92px;height:92px;font-size:66px}.study-note-model .sub{font-size:13px}
+.study-note-model .notebook{margin:0;padding:10px;font-size:16px;line-height:1.5;max-width:100%}
+.study-note-actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.study-note-actions .big-btn{min-height:44px;padding:8px 12px;box-shadow:none;font-size:16px}
+.study-info{max-width:min(92vw,720px);width:100%;max-height:min(80vh,calc(var(--study-real-vh,100vh) - 40px));border:1px solid #c6d8c8;border-radius:16px;padding:14px;background:#fcfbf5;color:var(--ink);overflow:auto}
+.study-info::backdrop{background:#233e37aa}.study-info-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.study-info-head h2{font-size:20px}.study-info-head button{min-height:44px}
+@media(min-width:650px) and (orientation:landscape),(min-width:960px){
+ body.study-mode{--study-pad:clamp(170px,calc(var(--study-vh) - 175px),380px)}
+ .study-wrap{min-height:330px;grid-template-rows:44px minmax(0,1fr) 64px}
+ .study-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);gap:12px;padding:12px}
+ .study-prompt{border-right:1px solid #d9e2d6;padding-right:12px;justify-content:center}
+ .study-prompt .sentence{font-size:clamp(23px,3.8vw,40px)}
+ .study-kana .kana-grid{width:min(100%,340px)}
+ .study-kana .kana-tile{height:clamp(44px,calc((var(--study-vh) - 235px)/3),80px)}
+ .study-kana .kana-slot{height:clamp(30px,5vh,42px)}
+ .study-hand-tools{flex-basis:clamp(115px,17vw,180px)}
+ .study-hand-review .hw-model-box{max-width:clamp(75px,calc(var(--study-vh) - 240px),190px)}
+}
+@media(max-width:649px),(orientation:portrait) and (max-width:959px){
+ .study-bottom{grid-template-columns:minmax(0,1fr);grid-template-rows:54px 44px;gap:4px}
+ .study-status{height:54px;padding:4px 8px}.study-bottom-actions{grid-template-columns:1fr 1.65fr}
+ .study-wrap{gap:5px;min-height:480px}
+ .study-grid{padding:7px;gap:3px}
+ .study-hand-input .hand-pad-wrap{flex:1 1 var(--study-pad)}
+ .study-hand-tools{flex-basis:clamp(112px,32vw,150px)}
+ body.study-mode{--study-pad:clamp(160px,calc(var(--study-vh) - 390px),340px)}
+}
+@media(max-width:365px){.study-kana .kana-tile{height:44px}.study-kana .kana-slots{gap:2px}.study-prompt .sentence{font-size:22px}.study-meta img.hero-avatar{width:22px;height:22px}.study-grid{padding:5px}.study-hand-tools{flex-basis:105px}.study-hand-tools .hand-buttons button{font-size:12px}.study-top>.back{padding:5px 6px}.study-progress>span{font-size:12px}.study-progress>b{font-size:13px}}
+@media(max-height:420px) and (min-width:650px){.study-wrap{min-height:330px;grid-template-rows:44px minmax(0,1fr) 54px;gap:3px}.study-status{height:54px}.study-grid{padding:4px;gap:5px}.study-kana{grid-template-rows:auto 14px auto 44px;gap:1px}.study-kana .kana-stage{height:14px;line-height:14px}.study-kana .kana-slot{height:26px;font-size:22px}.study-kana .kana-grid{gap:3px}.study-kana .kana-tile{height:44px;font-size:25px}.study-hand-tools{gap:2px}.study-hand-tools .hand-buttons{gap:2px}.study-hand-tools .hand-message{height:27px;min-height:27px}.study-hand-tools .hand-buttons button{min-height:44px}.study-hand-review .hw-model-box{max-width:88px}}
+/* 2-column tools reserve touch targets without stacking five rows. */
+.study-hand-tools .hand-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-hand-tools #handJudge{grid-column:1/-1}
+.study-hand-tools .hand-buttons button{overflow-wrap:anywhere;padding:5px 3px}
+.study-prompt{justify-content:flex-start;justify-content:safe center}
+.study-answer{overflow:visible}
+@media(max-width:649px) and (max-height:540px){
+ .study-wrap[data-kind="hand"]{min-height:490px}
+}
+@media(max-height:420px) and (min-width:650px){.study-wrap[data-kind="hand"]{min-height:340px}.study-hand-tools .hand-buttons button{font-size:11px}}
+.study-peek{display:none}
+.study-full-prompt{text-align:center}.study-full-prompt .sentence{font-size:clamp(24px,5vw,37px);line-height:1.5;margin:10px 0}.study-full-prompt .word-pattern{font-size:30px}.study-full-prompt .instruction{font-size:16px}
+.study-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(68px,1fr);gap:7px;width:min(100%,560px);align-items:stretch}
+.study-choice-key{display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:minmax(24px,1fr) 18px;align-items:center;gap:1px 6px;border:1px solid #c4d9c8;background:#f7faf2;border-radius:11px;text-align:left;padding:6px 8px;min-height:68px;min-width:0}
+.study-choice-key strong{font-size:clamp(17px,3.3vw,24px);line-height:1.25;overflow-wrap:anywhere}.study-choice-key small{grid-column:2;font-size:12px;line-height:18px;min-height:18px}.study-choice-key .key-num{background:#e2ede1}.study-choice-key:disabled{opacity:1}.study-choice-key.right{background:#dff2e2;border-color:#84b88f}.study-choice-key.wrong{background:#ffefd5;border-color:#e3b965}
+.study-choice .study-bottom-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.study-choice .study-prompt h2{font-size:clamp(20px,3.8vw,33px);line-height:1.35;margin:4px 0}.study-choice .study-prompt .lab-focus{font-size:clamp(25px,5vw,40px)}.study-choice .study-prompt .mus-quiz-pic{margin:3px auto 4px;padding:4px;font-size:36px}.study-choice .study-prompt .story-dialog{margin:0;padding:5px;gap:4px}.study-choice .study-prompt .story-dialog p{font-size:14px}
+.study-choice .study-status{justify-content:safe center}
+@media(max-height:480px) and (max-width:649px){
+ .study-peek{display:block;padding:6px 8px;flex:none}
+ .study-wrap{min-height:400px;grid-template-rows:44px minmax(0,1fr) 102px}
+ .study-wrap[data-kind="hand"]{min-height:440px}
+ .study-grid{grid-template-rows:minmax(25px,1fr) auto;overflow:visible}
+ .study-prompt{justify-content:start;scrollbar-width:thin}
+ .study-kana .kana-tile{height:44px}.study-kana .kana-slot{height:27px}
+ .study-kana .kana-stage{height:14px;line-height:14px}
+ .study-kana{grid-template-rows:auto 14px auto 44px;gap:1px}
+}
+@media(max-height:420px) and (min-width:650px){.study-choice-grid{gap:4px;grid-auto-rows:minmax(64px,1fr)}.study-choice-key{min-height:64px}.study-choice-key strong{font-size:17px}}
+
 </style><script>
 </script>
 </head>
@@ -402,11 +525,11 @@ body{background:linear-gradient(160deg,#ddebeb 0%,#eef2e4 50%,#f7f1dc 100%);back
   <p class="sub">これまでの学習記録や島の住民・施設は、そのまま残るよ。</p>
   <button class="big-btn" id="classGateRetry" onclick="refreshClassGate()">授業開始を確認する</button>
   <p class="mini">約5秒ごとに自動で確認します。</p>
-  <small>Ver. 1.20 漢字歴史博物館版</small>
+  <small>Ver. 1.21 学習画面最適化版</small>
  </article>
 </section>
 <div class="shell" id="appShell" hidden inert><header class="top"><button class="brand" onclick="homeFromAnywhere()" aria-label="ホームへ"><span class="brand-icon">字</span><span><strong>かんじワールド</strong><small>ことばで、島をそだてよう。</small></span></button><div class="topright"><span id="classLive" class="class-live" role="status"></span><button class="pill player-pill" onclick="go('profiles')"><span id="headerHero" aria-hidden="true"></span><strong id="playerName">プレイヤー1</strong> ▾</button><button class="pill" onclick="go('grades')"><strong id="headerGrade">1年生</strong> ▾</button><button class="update-btn" id="updateButton" onclick="checkAppUpdate()">↻ アップデート</button><button class="tool" onclick="go('settings')">⚙ 保護者</button></div></header>
-<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver. 1.20 漢字歴史博物館版</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
+<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver. 1.21 学習画面最適化版</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
 <dialog id="updateDialog" class="update-dialog" aria-labelledby="updateTitle"><h2 id="updateTitle">アップデート</h2><p id="updateText" class="sub" role="status"></p><div class="quiz-actions"><button id="updateInstall" class="big-btn" hidden>更新する</button><button class="back" onclick="document.getElementById('updateDialog').close()">とじる</button></div></dialog>
 <script>
 'use strict';
@@ -421,7 +544,7 @@ const PROFILES=['プレイヤー1','プレイヤー2','プレイヤー3','プレ
 const LEVELS=[80,160,200,202,193,191];
 
 const PROFILE_LIMIT=100, NAMED_PROFILE_MODE=true;
-const RELEASE_BUILD=120, RELEASE_VERSION='1.20', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
+const RELEASE_BUILD=121, RELEASE_VERSION='1.21', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
 function cleanPlayerName(value){return typeof value==='string'?value.trim().normalize('NFC'):''}
 function validPlayerName(value){return typeof value==='string'&&value===cleanPlayerName(value)&&Array.from(value).length>=1&&Array.from(value).length<=24&&!/[\p{Cc}\p{Cf}]/u.test(value)}
 function nameKey(value){return cleanPlayerName(value).normalize('NFKC').toLocaleLowerCase('ja')}
@@ -453,7 +576,7 @@ function renderProfiles(){
  const cards=ids.map((i,j)=>'<article class="school-profile-card '+(i===state.active?'current':'')+'" data-player-index="'+i+'"><button class="profile-btn" onclick="chooseProfile('+i+')">'+(j<5?'<span class="key-num">'+(j+1)+'</span>':'')+'<div class="hero-profile-row">'+heroImage(heroId(state.profiles[i]))+'<b>'+escapeHtml(profileName(i))+(i===state.active?' ✓':'')+'<br><small class="sub">'+(state.profiles[i].hero?heroName(state.profiles[i]):'主人公 未選択')+'</small></b></div><span class="sub">'+state.profiles[i].grade+'年生 · '+Object.values(state.profiles[i].chars).filter(c=>c.mastered).length+'字 マスター</span></button><button class="rename" onclick="editPlayer('+i+')">なまえを かえる</button></article>').join('');
  html('<div class="pagehead"><div><h1>だれが れんしゅうする？</h1><p class="sub">自分のなまえを登録するか、前のつづきをえらぼう。</p></div>'+(isSelectable(state.active)?'<button class="back" onclick="go(\'home\')">← Esc</button>':'')+'</div><div class="school-profiles"><section class="panel panel-body">'+form+'</section><section class="panel panel-body"><h2>つづきから</h2><p class="sub">自分のプレイヤーをえらんでね。</p>'+(ids.length>8?'<label class="sub" for="profileSearch">なまえでさがす</label><input class="profile-search" id="profileSearch" oninput="filterProfiles(this.value)" placeholder="なまえを入力">':'')+(ids.length?'<div class="profile-grid">'+cards+'</div>':'<p class="sub intro">まだ登録されていません。</p>')+'<p class="sub intro">学習記録はこのブラウザだけに保存されます。共有端末では他の人のプレイヤーを選ばないでね。</p></section></div>');
 }
-function editPlayer(i){if(!isSelectable(i))return;renameIndex=i;renderProfiles();$('playerInput')?.focus()}
+function editPlayer(i){if(!isSelectable(i))return;renameIndex=i;renderProfiles();$('playerInput')?.focus({preventScroll:true})}
 function cancelRename(){renameIndex=null;renderProfiles()}
 function submitPlayer(event){
  event?.preventDefault();
@@ -1047,7 +1170,13 @@ function facilityCelebration(s){
 
 let view='home',session=null,bookGrade=1,islandGrade=0,bookPage=0,bookQuery='',bookFilter='all',bookSelected=null;
 function head(){ const icon=$('headerHero');if(icon)icon.innerHTML=isSelectable(state.active)?heroImage(heroId(),'small'):''; $('playerName').textContent=(isSelectable(state.active)?profileName():'なまえを登録');$('headerGrade').textContent=isSelectable(state.active)?p().grade+'年生':'学年未選択';$('storageStatus').textContent=storageOK?'この端末に記録を保存':'保存できません：保護者メニューからバックアップ';}
-function html(s){expStop();stopResidentMap();$('screen').innerHTML=s;head();window.scrollTo(0,0);paintResidentCanvases();paintDungeonCanvases();paintBeastCanvases();paintVaultCanvases()}
+function html(s){
+ const previous=studyRenderedView,same=previous===view,sy=window.scrollY,sx=window.scrollX;
+ studyCloseInfo();expStop();stopResidentMap();document.body.classList.toggle('study-mode',['quiz','labQuiz','museumQuiz','storyRiddle'].includes(view));studyRenderedView=view;
+ $('screen').innerHTML=s;head();paintResidentCanvases();paintDungeonCanvases();paintBeastCanvases();paintVaultCanvases();
+ // Scroll only when deliberately navigating; maintain position for same-view refreshes.
+ if(!same)window.scrollTo(0,0);else if(window.scrollY!==sy||window.scrollX!==sx)window.scrollTo(sx,sy);
+}
 function bar(n,d){return '<div class="progress" role="progressbar" aria-valuenow="'+n+'" aria-valuemax="'+d+'"><span style="width:'+Math.min(100,n/d*100)+'%"></span></div>'}
 function button(n,title,sub,action,primary=false){return '<button class="menu-key '+(primary?'primary':'')+'" onclick="'+action+'"><span class="key-num">'+n+'</span><strong>'+title+'</strong><small>'+sub+'</small></button>'}
 function pagehead(title,sub=''){return '<div class="pagehead"><div><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><button class="back" onclick="go(\'home\')">← Esc</button></div>'}
@@ -1445,11 +1574,11 @@ function chooseKana(key){
  p.typed.push({stage,index,ch:p.stages[stage].tiles[index]});
  session.typed=p.typed.map(x=>x.ch).join('');
  if(p.typed.length===[...p.goal].length)mark(p.accepted.includes(session.typed));
- else renderQuiz();
+ else updateStudyKana();
 }
 function undoKana(){
  if(!isReadingAsk()||!session.puzzle?.typed.length)return;
- session.puzzle.typed.pop();session.typed=session.puzzle.typed.map(x=>x.ch).join('')||null;renderQuiz();
+ session.puzzle.typed.pop();session.typed=session.puzzle.typed.map(x=>x.ch).join('')||null;updateStudyKana();
 }
 function skipRead(){if(isReadingAsk())mark(false)}
 function renderKanaPuzzle(q){
@@ -1468,36 +1597,112 @@ function renderKanaPuzzle(q){
  '<div class="kana-ops"><button class="back" onclick="undoKana()" '+(!p.typed.length?'disabled':'')+'><kbd>Backspace</kbd>一文字もどす</button><button class="back" onclick="skipRead()"><kbd>0</kbd>わからない</button></div></div>';
 }
 
-function renderQuiz(){
- const s=session,{q,m}=current();const isWrite=m==='write',feedback=s.phase==='feedback',reveal=s.phase==='reveal';
- let content='<p class="q-meta">'+(isWrite?'書き取り':'読み')+' · '+s.g+'年生</p><div class="sentence">'+formatSentence(q,m)+'</div>';
- if(!isWrite){
-  content+='<p class="instruction">1〜9を おして、読みを 一文字ずつ つくろう。</p>';
-  if(!feedback){content+=renderKanaPuzzle(q)}
-  else if(!s.results[s.results.length-1].ok){content+='<div class="reading-given"><span>あなたの答え</span><strong>'+(s.typed?escapeHtml(s.typed):'（未回答）')+'</strong></div>'}
- }else{
-  if(isHandQuiz()){
-   content+='<p class="instruction">'+(s.phase==='practice'?'お手本を見て、もう一度書こう。':'つぎの □ に入る漢字を、画面に書こう。')+'</p><div class="word-pattern">'+escapeHtml(q.ans.split(q.k).join('□'))+'</div>';
-   if(feedback){hwModelStep=0;content+=handFeedback(q,s.results[s.results.length-1])}
-   else{
-    content+=handMarkup(quizHand());
-    if(s.phase==='practice')content+='<button class="back" id="traceToggle" onclick="togglePracticeTrace()">'+(quizHand().trace?'お手本をかくす':'お手本をなぞる')+'</button>';
-    else content+='<button class="back" onclick="useNotebook()">ノートで答える</button>';
-   }
-  }else{
-  content+='<p class="instruction">つぎの □ に入る漢字を、ノートに書こう。</p><div class="word-pattern">'+escapeHtml(q.ans.split(q.k).join('□'))+'</div>';
-  if(!reveal&&!feedback){content+='<div class="notebook">✎　ノートに書けたら、こたえを見よう。<br>わからないときも、答えを見て練習しよう。</div><div class="quiz-actions"><button class="big-btn" id="revealBtn" onclick="revealWrite()"><span class="key-num">Enter</span> こたえを見る</button></div>'}
-  else{content+='<div class="model-area" id="modelArea" tabindex="-1">'+'<div class="model">'+escapeHtml(q.k)+'</div>'+'</div><p class="sub">お手本と ノートを見くらべよう。　ことば：'+escapeHtml(q.ans)+'</p>';if(reveal)content+='<div class="quiz-actions"><button class="big-btn" onclick="answerWrite(true)"><span class="key-num">Y</span> ○ できた</button><button class="big-btn secondary" onclick="answerWrite(false)"><span class="key-num">N</span> もう一度</button></div>'}
-  }
- }
- if(feedback){const result=s.results[s.results.length-1];content+=beastFeedback(s,q)+vaultFeedback(s)+advPulseMarkup(s,s.idx)+'<div class="feedback '+(!result.ok?'bad':'')+'" role="status"><strong>'+(result.ok?'○ できたね！':'もう一度 おぼえよう')+'</strong><br>'+escapeHtml(q.ans)+'（'+q.rs.map(escapeHtml).join('／')+'）'+(result.newMaster?'　★ マスター！':'')+'</div><div class="quiz-actions"><button class="big-btn" id="nextBtn" onclick="nextQuestion()"><span class="key-num">Enter</span>'+(s.idx+1===s.entries.length?'けっかを見る':'つぎの問題')+'</button></div>'}
- html('<div class="quiz-wrap"><div class="quiz-top"><button class="back" onclick="go(\'home\')">← もどる</button><b>'+modeLabel[s.mode]+(s.mode==='quest'?'：'+escapeHtml(s.questTitle):'')+(s.mode==='season'?'：'+escapeHtml(s.seasonTitle):'')+(s.mode==='dungeon'?'：'+escapeHtml(DUNGEON_MAP.get(s.dgId)?.name||''):'')+(s.mode==='facility'?'：'+escapeHtml(FACILITY_MAP.get(s.focusFacility)?.name||''):'')+' '+(s.idx+1)+' / '+s.entries.length+'</b>'+bar(s.idx,s.entries.length)+'<span>★ '+s.results.filter(r=>r.ok).length+'</span></div>'+(s.dgId?dungeonQuizHeader(s):'')+(s.certId?certQuizHeader(s):'')+(s.storyId?storyQuizHeader(s):'')+(s.expId?expQuizHeader(s):'')+resQuizBuddy(s)+'<div class="panel quiz-card">'+heroQuizNote(s)+beastQuizLine(s)+advQuizGuide(s,q,m)+content+'</div><div class="footer"><span>Esc：もどる　／　Backspace：'+(isWrite?'一画もどす':'文字を消す')+'</span><span>あせらず、ていねいに。</span></div></div>');
- if(!isWrite&&!feedback)$('kanaKeypad')?.focus({preventScroll:true});
- else if(feedback)$('nextBtn')?.focus({preventScroll:true});
- else if(isHandInput()){bindHandCanvas(quizHand(),q.k);$('handCanvas')?.focus({preventScroll:true});}
- else if(reveal)$('modelArea')?.focus({preventScroll:true});
- else $('revealBtn')?.focus({preventScroll:true});
+// Ver.1.21 学習画面最適化: stable question shell, in-place kana input, reserved feedback.
+let studySession=null,studyIndex=-1,studyKind='',studyPhase='',studyRenderedView=null;
+function studyViewport(){
+ const v=window.visualViewport, h=Math.floor(v?.height||window.innerHeight||600);
+ document.documentElement.style.setProperty('--study-real-vh',Math.max(240,h)+'px');
 }
+window.addEventListener('resize',studyViewport,{passive:true});
+window.visualViewport?.addEventListener('resize',studyViewport,{passive:true});
+studyViewport();
+function studyCloseInfo(){const d=$('studyInfoDialog');if(d?.open)d.close();studyClosePrompt()}
+function studyInfoMarkup(s,q,m){
+ const ctx=(s.dgId?dungeonQuizHeader(s):'')+(s.certId?certQuizHeader(s):'')+(s.storyId?storyQuizHeader(s):'')+(s.expId?expQuizHeader(s):'');
+ return ctx+resQuizBuddy(s)+heroQuizNote(s)+beastQuizLine(s)+advQuizGuide(s,q,m)+(s.phase==='feedback'?beastFeedback(s,q)+vaultFeedback(s)+advPulseMarkup(s,s.idx):'');
+}
+function studyOpenInfo(){
+ if(view!=='quiz'||!session||!classIsLive())return;
+ const d=$('studyInfoDialog'),content=$('studyInfoContent');if(!d||!content)return;
+ const {q,m}=current();content.innerHTML=studyInfoMarkup(session,q,m);
+ if(!d.open)d.showModal();paintResidentCanvases();paintDungeonCanvases();paintBeastCanvases();paintVaultCanvases();
+}
+function studyMode(s,m){return m==='read'?'read':isHandQuiz()?'hand':'note'}
+function studyTitle(s){
+ return modeLabel[s.mode]+(s.mode==='quest'?'：'+escapeHtml(s.questTitle):'')+(s.mode==='season'?'：'+escapeHtml(s.seasonTitle):'')+(s.mode==='dungeon'?'：'+escapeHtml(DUNGEON_MAP.get(s.dgId)?.name||''):'')+(s.mode==='facility'?'：'+escapeHtml(FACILITY_MAP.get(s.focusFacility)?.name||''):'');
+}
+function studyKanaMarkup(q){
+ const pz=session.puzzle||(session.puzzle=makeKanaPuzzle(q));
+ return '<div class="kana-puzzle study-kana"><div class="kana-slots" id="studySlots" aria-live="polite" aria-label="入力した読み"></div><p class="kana-stage" id="studyStage" aria-live="polite">&nbsp;</p><div class="kana-grid" id="kanaKeypad" tabindex="-1" aria-label="ひらがなテンキー">'+KANA_KEYS.map(key=>'<button type="button" class="kana-tile" data-key="'+key+'" onclick="chooseKana('+key+')"><span class="kana-key">'+key+'</span><span class="kana-char"></span></button>').join('')+'</div><div class="kana-ops"><button type="button" id="studyUndo" class="back" onclick="undoKana()"><kbd>Backspace</kbd>一文字もどす</button><button type="button" id="studySkip" class="back" onclick="skipRead()"><kbd>0</kbd>わからない</button></div></div>';
+}
+function updateStudyKana(){
+ if(view!=='quiz'||!session||!$('studySlots')||!session.puzzle)return;
+ const pz=session.puzzle,stage=activeKanaStage(pz),st=pz.stages[stage],done=session.phase==='feedback',slots=$('studySlots');
+ // Keep every slot and key node mounted during the entire question.
+ const n=[...pz.goal].length;
+ if(slots.children.length!==n){slots.replaceChildren(...Array.from({length:n},()=>{const x=document.createElement('span');x.className='kana-slot';return x}))}
+ for(let i=0;i<n;i++){const ch=pz.typed[i]?.ch,el=slots.children[i];el.textContent=ch||'\u00a0';el.className='kana-slot'+(ch?' filled':i===pz.typed.length&&!done?' current':'')}
+ slots.setAttribute('aria-label','入力した読み：'+(session.typed||''));
+ $('studyStage').textContent=pz.stages.length>1?'長い読み：'+(stage+1)+' / '+pz.stages.length+'（'+(st.start+1)+'〜'+st.end+'文字目）':'\u00a0';
+ for(const el of $('kanaKeypad').children){const key=Number(el.dataset.key),i=KANA_KEYS.indexOf(key),used=tileUsed(pz,stage,i),ch=st.tiles[i];el.querySelector('.kana-char').textContent=used?'\u00a0':ch;el.disabled=used||done;el.setAttribute('aria-label',key+' '+(used?'使用済み':ch))}
+ $('studyUndo').disabled=done||!pz.typed.length;$('studySkip').disabled=done;
+}
+function studyHandMarkup(s,q){
+ if(s.phase==='feedback'){
+  hwModelStep=0;
+  return '<div class="study-hand-review">'+handFeedback(q,s.results.at(-1))+'</div>';
+ }
+ // The existing recognition, stroke coordinates, pointer handling and model are retained.
+ const h=quizHand();
+ return '<div class="hand-input study-hand-input"><div class="hand-pad-wrap"><canvas id="handCanvas" class="hand-pad" width="420" height="420" tabindex="0" aria-label="漢字を指やペンで書く入力欄"></canvas><div class="hand-meta"><span id="handCount">0画</span><span>'+HW_LEVEL_LABEL[handLevel()]+'</span></div></div><div class="study-hand-tools"><div class="hand-buttons"><button type="button" id="handUndo" class="back" onclick="handEdit()">⌫ 一画もどす</button><button type="button" id="handClear" class="back" onclick="handEdit(true)">全消去</button></div><div class="hand-message" id="handStatus" aria-live="polite">'+escapeHtml(h.status||'')+'</div><div class="hand-buttons"><button type="button" class="big-btn" id="handJudge" onclick="submitHand()">Enter　判定する</button><button type="button" class="back" onclick="skipHand()">0　'+(s.phase==='practice'?'練習をおわる':'わからない')+'</button>'+(s.phase==='practice'?'<button type="button" class="back" id="traceToggle" onclick="togglePracticeTrace()">'+(h.trace?'お手本をかくす':'お手本をなぞる')+'</button>':'<button type="button" class="back" onclick="useNotebook()">ノートで答える</button>')+'</div></div></div>';
+}
+function studyNoteMarkup(s,q){
+ const open=s.phase!=='ask',done=s.phase==='feedback';
+ return '<div class="study-note"><div class="study-note-model" id="modelArea" tabindex="-1">'+(open?'<div class="model">'+escapeHtml(q.k)+'</div><p class="sub">ことば：'+escapeHtml(q.ans)+'</p>':'<div class="notebook">✎　ノートに書こう。<br>書けたら答えを見よう。</div>')+'</div><div class="study-note-actions">'+(open?'<button type="button" class="big-btn" onclick="answerWrite(true)" '+(done?'disabled':'')+'>Y　○ できた</button><button type="button" class="big-btn secondary" onclick="answerWrite(false)" '+(done?'disabled':'')+'>N　もう一度</button>':'<button type="button" class="big-btn" id="revealBtn" onclick="revealWrite()">Enter　こたえを見る</button>')+'</div></div>';
+}
+function studyFeedback(s,q,m){
+ const done=s.phase==='feedback',r=done?s.results.at(-1):null;
+ const line=r?escapeHtml(q.ans)+'（'+q.rs.map(escapeHtml).join('／')+'）'+(r.newMaster?'　★ マスター！':''):'';
+ const rewards=done&&((s.beastChanges||[]).some(x=>x.idx===s.idx)||(s.vaultChanges||[]).some(x=>x.idx===s.idx)||s.advPulse?.idx===s.idx);
+ $('studyStatus').className='study-status'+(r?(r.ok?' good':' bad'):'');
+ $('studyStatus').innerHTML=r?'<strong>'+(r.ok?'○ できたね！':'もう一度 おぼえよう')+(rewards?'　★':'')+'</strong><span>'+line+'</span>':s.phase==='practice'?'<strong>お手本を見て、もう一度書こう。</strong>':s.phase==='reveal'?'<strong>お手本とノートを見くらべよう。</strong>':'<strong>あせらず、ていねいに。</strong><span>'+(m==='read'?'Backspace で一文字もどせるよ。':'わからないときも練習しよう。')+'</span>';
+ $('nextBtn').disabled=!done;$('nextBtn').textContent=s.idx+1===s.entries.length?'Enter　けっかを見る':'Enter　つぎの問題';
+ $('studyInfoBtn').textContent=done?'応援・報酬':'ヒント・応援';
+ $('studyScore').textContent='★ '+s.results.filter(r=>r.ok).length;
+}
+function renderStudyQuiz(){
+ const s=session,{q,m}=current(),kind=studyMode(s,m),done=s.phase==='feedback',isWrite=m==='write';
+ const fresh=studySession!==s||studyIndex!==s.idx||studyKind!==kind||!$('studyQuiz');
+ const prompt=isWrite?(kind==='hand'?(s.phase==='practice'?'お手本を見て、もう一度書こう。':'□ に入る漢字を、画面に書こう。'):'□ に入る漢字を、ノートに書こう。'):'1〜9をおして、読みを一文字ずつつくろう。';
+ if(fresh){
+  studySession=s;studyIndex=s.idx;studyKind=kind;studyPhase='';
+  const markup='<div class="study-wrap quiz-wrap" id="studyQuiz" data-kind="'+kind+'"><div class="study-top"><button type="button" class="back" onclick="go(\'home\')">← もどる</button><div class="study-progress"><span>'+studyTitle(s)+'</span><b>'+(s.idx+1)+' / '+s.entries.length+' 問</b>'+bar(s.idx,s.entries.length)+'</div><span id="studyScore" class="study-score"></span>'+studyPromptButton()+'</div><div class="panel study-grid"><div class="study-prompt" id="studyPrompt"><div class="study-meta">'+heroImage(heroId(),'small')+'<span class="q-meta">'+(isWrite?'書き取り':'読み')+'・'+s.g+'年生</span></div><div class="sentence">'+formatSentence(q,m)+'</div>'+(isWrite?'<div class="word-pattern">'+escapeHtml(q.ans.split(q.k).join('□'))+'</div>':'')+'<p id="studyInstruction" class="instruction">'+prompt+'</p></div><div class="study-answer" id="studyAnswer">'+(kind==='read'?studyKanaMarkup(q):'')+'</div></div><div class="study-bottom"><div id="studyStatus" class="study-status" role="status" aria-live="polite"></div><div class="study-bottom-actions"><button type="button" id="studyInfoBtn" class="back" onclick="studyOpenInfo()">ヒント・応援</button><button type="button" class="big-btn" id="nextBtn" onclick="nextQuestion()" disabled>Enter　つぎの問題</button></div></div></div><dialog id="studyInfoDialog" class="study-info" aria-labelledby="studyInfoTitle"><div class="study-info-head"><h2 id="studyInfoTitle">ヒント・応援・報酬</h2><button type="button" class="back" onclick="studyCloseInfo()">とじる</button></div><div id="studyInfoContent"></div></dialog>'+studyPromptDialog();
+  html(markup);
+ }
+ $('studyInstruction').textContent=prompt;
+ if(kind==='read')updateStudyKana();
+ else if(fresh||studyPhase!==s.phase){
+  $('studyAnswer').innerHTML=kind==='hand'?studyHandMarkup(s,q):studyNoteMarkup(s,q);
+  if(kind==='hand'&&!done)bindHandCanvas(quizHand(),q.k);
+ }
+ studyFeedback(s,q,m);
+ if(fresh||studyPhase!==s.phase){
+  if(done)$('nextBtn')?.focus({preventScroll:true});
+  else if(kind==='read')$('kanaKeypad')?.focus({preventScroll:true});
+  else if(kind==='hand')$('handCanvas')?.focus({preventScroll:true});
+  else if(s.phase==='reveal')$('modelArea')?.focus({preventScroll:true});
+  else $('revealBtn')?.focus({preventScroll:true});
+ }
+ studyPhase=s.phase;
+}
+
+// Compact fallback for unusually short portrait windows: full prompt is always available.
+function studyOpenPrompt(){
+ const d=$('studyPromptDialog'),target=$('studyPromptFull'),prompt=$('studyPrompt');
+ if(d&&target&&prompt&&!d.open&&classIsLive()){target.innerHTML=prompt.innerHTML;d.showModal()}
+}
+function studyClosePrompt(){const d=$('studyPromptDialog');if(d?.open)d.close()}
+function studyPromptDialog(){return '<dialog id="studyPromptDialog" class="study-info" aria-labelledby="studyPromptTitle"><div class="study-info-head"><h2 id="studyPromptTitle">もんだい</h2><button type="button" class="back" onclick="studyClosePrompt()">とじる</button></div><div id="studyPromptFull" class="study-full-prompt"></div></dialog>'}
+function studyPromptButton(){return '<button type="button" class="back study-peek" onclick="studyOpenPrompt()">問題</button>'}
+function studyChoicePage(cfg){
+ // Choices and footer controls have fixed locations before and after scoring.
+ html('<div class="study-wrap study-choice" id="studyQuiz" data-kind="choice"><div class="study-top"><button type="button" class="back" onclick="'+cfg.back+'">← もどる</button><div class="study-progress"><span>'+cfg.title+'</span><b>'+cfg.n+'</b>'+bar(cfg.progress,cfg.total)+'</div>'+studyPromptButton()+'</div><div class="panel study-grid"><div class="study-prompt" id="studyPrompt">'+cfg.prompt+'</div><div class="study-answer"><div class="study-choice-grid">'+cfg.options+'</div></div></div><div class="study-bottom"><div class="study-status '+(cfg.done?(cfg.ok?'good':'bad'):'')+'" id="studyStatus" role="status" aria-live="polite">'+cfg.feedback+'</div><div class="study-bottom-actions study-choice-actions">'+cfg.actions+'</div></div></div>'+studyPromptDialog());
+}
+function studyChoiceButton(key,value,handler,done,right,selected){
+ return '<button type="button" class="study-choice-key '+(done?(right?'right':selected?'wrong':''):'')+'" '+(done?'disabled':'onclick="'+handler+'"')+'><span class="key-num">'+key+'</span><strong>'+value+'</strong><small>'+(done?(right?'○ 正解':selected?'選んだ答え':''):'')+'</small></button>'
+}
+
+function renderQuiz(){renderStudyQuiz()}
 function revealWrite(){if(view!=='quiz'||!session||session.phase!=='ask'||current().m!=='write'||isHandQuiz())return;session.phase='reveal';renderQuiz()}
 function answerWrite(ok){if(view!=='quiz'||!session||session.phase!=='reveal'||current().m!=='write')return;mark(ok)}
 function mark(ok){
@@ -1554,6 +1759,7 @@ document.addEventListener('keydown',e=>{
  if(e.repeat&&e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();return}
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.keyCode===229)return;
  const inputFocused=['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable;
+ if($('studyInfoDialog')?.open||$('studyPromptDialog')?.open){if(e.key==='Escape'){e.preventDefault();studyCloseInfo()}return}
  if(e.key==='Escape'&&!composing){e.preventDefault();if(['museumQuiz','museumDetail','museumResult'].includes(view))renderMuseum();else if(view==='kanjiDetail')renderBook();else if(view==='vaultDetail'||view==='vaultRoom')renderVault();else if(view==='beastDetail'||view==='beastDaily')renderBeasts();else if(view==='expDetail'||view==='expJournal'||view==='expResult')expReturn();else if(view==='facilityDetail')returnFromFacility();else if(view==='residentDetail')returnResident();else if(view==='storyRiddle')showStoryEpisode(storySelected);else if(view==='storyEpisode'||view==='storyResult')showStoryChapter(storyGrade);else if(view==='storyChapter'||view==='storyJournal')renderStory();else if(view==='labQuiz')labExit();else if(['labRoom','labGallery','labRecords','labResult'].includes(view))renderLab();else if(view==='certStage')showCertGrade(certGrade);else if(view==='certGrade'||view==='certGallery')openCert();else if(view==='certCertificate')openCertGallery('certificates',certGrade);else if(view==='result'&&session?.certId)showCertStage(session.certId);else if(view==='dungeonStage')showDungeonGrade(dgGrade);else if(view==='dungeonMap'||view==='dungeonGallery')openDungeon();else if(view==='result'&&session?.dgId)showDungeonGrade(session.g);else go('home');return}
  if(inputFocused||composing)return; // 入力欄の文字編集と変換を妨げない
  const key=e.key.toLowerCase(),num=/^[1-6]$/.test(key)?+key:0;
@@ -2848,13 +3054,14 @@ function labNext(){if(view!=='labQuiz'||!dungeonIsLive()||labOwner!==p()||!labRu
  if(labIndex+1===labRun.ids.length){labResult(labRun);return}labIndex++;renderLabQuestion()}
 function labChoiceLabel(q,x){return escapeHtml(x)}
 function renderLabQuestion(saveWarning=false){if(!labRun||labOwner!==p())return openLab();view='labQuiz';const a=labRun,q=LAB_MAP.get(a.ids[labIndex]),r=LAB_ROOM_MAP.get(q.kind),selected=a.answers[labIndex],done=selected!==null,ok=done&&selected>=0&&q.opts[selected]===q.a;
- const choices=a.order[labIndex].map((oi,i)=>{const val=q.opts[oi],correct=val===q.a,style=done?(correct?' right':selected===oi?' wrong':' muted'):'';return '<button class="lab-choice'+style+'" onclick="labAnswer('+(i+1)+')" '+(done?'disabled':'')+'><span class="lab-choice-key">'+(i+1)+'</span><span>'+labChoiceLabel(q,val)+'</span>'+(done&&correct?'<span class="lab-choice-state">○ 正解</span>':done&&selected===oi?'<span class="lab-choice-state">×</span>':'')+'</button>'}).join('');
- html(labNav(a.mode==='review'?'研究の復習':r.name,a.g+'年生 · '+(labIndex+1)+' / '+a.ids.length+'問',"labExit()")+
- '<section class="lab-quiz"'+labCss(r)+'><div class="lab-quiz-progress"><span>'+r.icon+' '+r.short+'</span><b>'+labScore(a)+'問 正解</b></div>'+bar(labIndex+(done?1:0),a.ids.length)+
- '<div class="lab-question"><p>'+escapeHtml(q.prompt)+'</p><div class="lab-focus '+(q.focus.length>9?'long':'')+'">'+escapeHtml(q.focus)+'</div></div>'+
- '<div class="lab-choice-grid '+(q.opts.length===2?'two':'')+'">'+choices+'</div>'+(done?advPulseMarkup(ADV_LAB_LOG.get(a),labIndex):'')+
- (done?'<div class="lab-feedback '+(ok?'ok':'retry')+'" role="status"><h3>'+(ok?'○ せいかい！':selected===-1?'答えを たしかめよう':'おしい！ ここで 覚えよう')+'</h3><strong>答え：'+escapeHtml(q.a)+'</strong><p>'+escapeHtml(q.exp)+'</p>'+(saveWarning?'<p>端末に保存できませんでした。記録のバックアップを確認してください。</p>':'')+'</div><button id="labNextBtn" class="btn lab-primary lab-next" onclick="labNext()">'+(labIndex+1===a.ids.length?'結果を見る':'次の問題へ')+'　Enter →</button>':'<button class="btn lab-skip" onclick="labAnswer(0)">0　わからない</button><p class="lab-note">数字キー（1〜'+q.opts.length+'）か、答えをタッチしてね。</p>')+'</section>');
+ const opts=a.order[labIndex].map((oi,i)=>studyChoiceButton(i+1,labChoiceLabel(q,q.opts[oi]),'labAnswer('+(i+1)+')',done,q.opts[oi]===q.a,selected===oi)).join('');
+ studyChoicePage({back:'labExit()',title:escapeHtml(a.mode==='review'?'研究の復習':r.name)+'・'+a.g+'年生',n:(labIndex+1)+' / '+a.ids.length,progress:labIndex+(done?1:0),total:a.ids.length,
+ prompt:'<div class="study-meta">'+heroImage(heroId(),'small')+'<span class="q-meta">'+r.icon+' '+escapeHtml(r.short)+'・'+labScore(a)+'問正解</span></div><h2>'+escapeHtml(q.prompt)+'</h2><div class="lab-focus">'+escapeHtml(q.focus)+'</div>',
+ options:opts,done,ok,feedback:done?'<strong>'+(ok?'○ せいかい！':'答えを たしかめよう')+'　'+escapeHtml(q.a)+'</strong><span>'+escapeHtml(q.exp)+(saveWarning?'　記録の保存を確認してね。':'')+'</span>'+advPulseMarkup(ADV_LAB_LOG.get(a),labIndex):'<strong>数字キーか答えをタッチしてね。</strong>',
+ actions:'<button type="button" class="back" onclick="labAnswer(0)" '+(done?'disabled':'')+'>0　わからない</button><button type="button" id="labNextBtn" class="big-btn" onclick="labNext()" '+(done?'':'disabled')+'>'+(labIndex+1===a.ids.length?'結果を見る':'次の問題へ')+'　Enter</button>'});
+ if(done)$('labNextBtn')?.focus({preventScroll:true})
 }
+
 function labShowLast(){const d=labData();if(d.last)labResult(d.last)}
 function labResult(a){view='labResult';labRun=null;labOwner=null;const score=labScore(a),r=LAB_ROOM_MAP.get(a.kind),c=labData().clears[labKey(a.g,a.kind)],study=a.mode==='study',miss=a.ids.map((id,i)=>({q:LAB_MAP.get(id),sel:a.answers[i]})).filter(x=>x.sel<0||x.q.opts[x.sel]!==x.q.a);
  html(labNav('研究の結果',a.g+'年生 · '+(study?r.name:'間違い復習'),"renderLab()")+
@@ -2936,10 +3143,13 @@ function storyRiddleAnswer(n){if(view!=='storyRiddle'||!dungeonIsLive())return;c
  a.choice=a.order[n-1];a.riddleTries++;a.solved=e.choices[a.choice]===e.a;const day=storyDateKey(),d=storyData(p(),true);d.days[day]=(d.days[day]||0)+1;save();renderStoryRiddle(e.id)}
 function storyRiddleRetry(){if(view!=='storyRiddle'||!dungeonIsLive())return;const a=storyAttempt(storySelected);if(!a||a.solved||a.choice===null)return;a.choice=null;a.order=shuffle([0,1,2]);save();renderStoryRiddle(storySelected)}
 function renderStoryRiddle(id){const e=STORY_MAP.get(id),a=storyAttempt(id);if(!e||!a)return;storySelected=id;view='storyRiddle';const c=storyChapter(e.g),done=a.choice!==null;
- html(storyNav('ことばの謎',e.g+'年生 · 第'+e.n+'話 '+e.title,"showStoryEpisode(\'"+id+"\')")+
- '<section class="story-riddle"'+storyStyle(c)+'><div class="story-dialog"><span class="story-avatar">'+['🐿️','🐰','🦝','🐦','🦊','🦉'][e.g-1]+'</span><div><b>'+c.name+'</b><p>'+escapeHtml(e.scene)+'</p></div></div><h2>'+escapeHtml(e.prompt)+'</h2><div class="story-choice-grid">'+a.order.map((i,pos)=>'<button class="story-choice '+(done?(e.choices[i]===e.a?'right':a.choice===i?'wrong':'muted'):'')+'" '+(done?'disabled':'')+' onclick="storyRiddleAnswer('+(pos+1)+')"><span class="key-num">'+(pos+1)+'</span><strong>'+escapeHtml(e.choices[i])+'</strong>'+(done&&e.choices[i]===e.a?'<span>○ 正解</span>':'')+'</button>').join('')+'</div>'+
- (done?'<div class="story-feedback '+(a.solved?'ok':'')+'" role="status"><h3>'+(a.solved?'○ 謎が解けた！':'答えを たしかめよう')+'</h3><p>'+escapeHtml(e.exp)+'</p></div>'+(a.solved?'<p>漢字の試練に進もう。書き取りの方法を選んでね。</p><div class="story-actions"><button class="big-btn" onclick="storyStartTrial(\''+id+'\',\'hand\')">画面に手書き</button><button class="back" onclick="storyStartTrial(\''+id+'\',\'note\')">ノートに書く</button></div>':'<button class="big-btn secondary" onclick="storyRiddleRetry()">もう一度考える　Enter</button>'):'<p class="story-note">1〜3のキーか、答えをタッチしてね。</p>')+'</section>')
+ studyChoicePage({back:"showStoryEpisode('"+id+"')",title:escapeHtml(e.g+'年生 · 第'+e.n+'話 '+e.title),n:'ことばの謎',progress:done?1:0,total:1,
+ prompt:'<div class="story-dialog"><span class="story-avatar">'+['🐿️','🐰','🦝','🐦','🦊','🦉'][e.g-1]+'</span><div><b>'+escapeHtml(c.name)+'</b><p>'+escapeHtml(e.scene)+'</p></div></div><h2>'+escapeHtml(e.prompt)+'</h2>',
+ options:a.order.map((i,pos)=>studyChoiceButton(pos+1,escapeHtml(e.choices[i]),'storyRiddleAnswer('+(pos+1)+')',done,e.choices[i]===e.a,a.choice===i)).join(''),
+ done,ok:a.solved,feedback:done?'<strong>'+(a.solved?'○ 謎が解けた！':'答えを たしかめよう')+'</strong><span>'+escapeHtml(e.exp)+(a.solved?'　漢字の試練に進もう。':'')+'</span>':'<strong>1〜3のキーか、答えをタッチしてね。</strong>',
+ actions:done&&a.solved?'<button type="button" class="big-btn" onclick="storyStartTrial(\''+id+'\',\'hand\')">画面に手書き</button><button type="button" class="back" onclick="storyStartTrial(\''+id+'\',\'note\')">ノートに書く</button>':'<button type="button" class="back" onclick="showStoryEpisode(\''+id+'\')">物語へ</button><button type="button" class="big-btn secondary" onclick="storyRiddleRetry()" '+(done?'':'disabled')+'>もう一度　Enter</button>'});
 }
+
 function storyStartTrial(id,mode=currentWriteMode()){
  if(!dungeonIsLive()||!['hand','note'].includes(mode))return;const e=STORY_MAP.get(id),a=storyAttempt(id);if(!storyOpen(e)||!a?.solved)return;
  if(a.answers.every(x=>x===null)){a.mode=mode;if(!save()){alert('記録を保存できません。先生に相談してね。');return}}
@@ -3578,10 +3788,13 @@ function musNext(){
 function renderMusQuiz(){
  if(!musAllowed()||!musData().active)return;const a=musData().active,e=MUS_MAP.get(a.id),r=MUS_ROOM_MAP.get(e.room),q=e.questions[a.i],answer=a.answers[a.i],done=answer!==null,correct=done&&q.options[a.order[a.i][answer]]===q.answer;
  view='museumQuiz';const pic=e.room==='picture'&&a.i===0?'<div class="mus-quiz-pic" role="img" aria-label="'+escapeHtml(e.title)+'">'+escapeHtml(e.visual.split(' → ')[0])+'</div>':'';
- html(pagehead(r.name)+'<button class="back" onclick="renderMuseum()">← 途中で休む（記録保存）</button><section class="mus-panel mus-quiz"><p class="sub">'+(a.i+1)+' / 2問</p>'+bar(a.i+(done?1:0),2)+pic+'<h2>'+escapeHtml(q.prompt)+'</h2><div class="mus-options">'+a.order[a.i].map((index,i)=>{const v=q.options[index],right=v===q.answer;return '<button class="mus-option '+(done?(right?'right':i===answer?'wrong':''):'')+'" onclick="musAnswer('+i+')" '+(done?'disabled':'')+'><span>'+(i+1)+'</span><b>'+escapeHtml(v)+'</b>'+(done&&right?'<small>○ 正解</small>':done&&i===answer?'<small>選んだ答え</small>':'')+'</button>'}).join('')+'</div>'+
- (done?'<div class="mus-feedback '+(correct?'good':'')+'" role="status"><b>'+(correct?'○ よく気づいたね！':'もう一度、確かめよう')+'</b><p>'+escapeHtml(q.explain)+'</p></div><button class="big-btn" id="musNext" onclick="musNext()">Enter　'+(a.i===1?'結果を見る':'次の問題')+'</button>':'')+(musMessage?'<p role="alert">'+escapeHtml(musMessage)+'</p>':'')+'</section>');
+ studyChoicePage({back:'renderMuseum()',title:escapeHtml(r.name),n:(a.i+1)+' / 2問',progress:a.i+(done?1:0),total:2,prompt:'<div class="study-meta">'+heroImage(heroId(),'small')+'<span class="q-meta">展示クイズ</span></div>'+pic+'<h2>'+escapeHtml(q.prompt)+'</h2>',
+ options:a.order[a.i].map((index,i)=>studyChoiceButton(i+1,escapeHtml(q.options[index]),'musAnswer('+i+')',done,q.options[index]===q.answer,i===answer)).join(''),
+ done,ok:correct,feedback:done?'<strong>'+(correct?'○ よく気づいたね！':'もう一度、確かめよう')+'</strong><span>'+escapeHtml(q.explain)+(musMessage?'　'+escapeHtml(musMessage):'')+'</span>':'<strong>'+escapeHtml(musMessage||'答えを選ぼう。')+'</strong>',
+ actions:'<button type="button" class="back" onclick="renderMuseum()">途中で休む</button><button type="button" id="musNext" class="big-btn" onclick="musNext()" '+(done?'':'disabled')+'>Enter　'+(a.i===1?'結果を見る':'次の問題')+'</button>'});
  if(done)$('musNext')?.focus({preventScroll:true})
 }
+
 function renderMusResult(){
  if(!musAllowed()||!musLast)return;view='museumResult';const e=MUS_MAP.get(musLast.id),r=MUS_ROOM_MAP.get(e.room),l=musRoomLevel(e.room);
  html(pagehead('展示クイズの結果')+'<section class="mus-panel mus-result">'+heroPair(p(),'compact')+'<h2>'+escapeHtml(e.glyph)+'　'+musLast.score+' / 2問 正解</h2>'+(musLast.newly?'<p class="mus-celebrate">★ 新しい展示を登録したよ！</p>':musLast.registered?'<p class="mus-celebrate">✓ 登録済みの展示だよ</p>':'<p>次にもう一度挑戦しよう。正解した問いの記録は残っているよ。</p>')+'<div class="mus-room-heading">'+musLevelArt(r,l)+'<div><b>'+r.name+'　Lv.'+l+'</b><p>'+musCount(e.room)+' / 8点 · '+MUS_LEVEL_NAMES[l]+'</p>'+bar(musCount(e.room),8)+(musCount(e.room)===8?'<p class="mus-celebrate">★ 展示室の記念章</p>':'')+'</div></div><div class="mus-actions"><button class="big-btn" onclick="musRoom(\''+e.room+'\')">展示室へ</button><button class="back" onclick="musDetail(\''+e.id+'\')">説明を見直す</button><button class="back" onclick="musRoom(null)">博物館トップ</button></div></section>')
@@ -3589,5 +3802,6 @@ function renderMusResult(){
 
 try{const stored=localStorage.getItem(KEY);if(stored){const obj=JSON.parse(stored);if(validState(obj))state=obj;else storageOK=false;}}catch(e){storageOK=false}
 startClassGate();
+
 </script>
 </body></html>
