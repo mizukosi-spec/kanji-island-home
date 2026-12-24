@@ -515,6 +515,15 @@ body.study-mode #screen{margin:0}
 }
 @media(max-height:420px) and (min-width:650px){.study-choice-grid{gap:4px;grid-auto-rows:minmax(64px,1fr)}.study-choice-key{min-height:64px}.study-choice-key strong{font-size:17px}}
 
+
+/* 1.24: nonblocking, bounded reading celebrations */
+.read-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none}
+.study-meta .hero-avatar.read-cheer{animation:read-cheer .42s ease-out}
+@keyframes read-cheer{0%,100%{transform:translateY(0)}42%{transform:translateY(-6px) rotate(-5deg)}}
+.study-status.good.read-combo{border-color:#c6983b;background:#fff6d7}
+.study-status.good.read-combo strong{color:#80551c}
+@media(prefers-reduced-motion:reduce){.read-fx-canvas{display:none}.study-meta .hero-avatar.read-cheer{animation:none}}
+
 </style><script>
 </script>
 
@@ -531,11 +540,11 @@ body.study-mode #screen{margin:0}
   <p class="sub">これまでの学習記録や島の住民・施設は、そのまま残るよ。</p>
   <button class="big-btn" id="classGateRetry" onclick="refreshClassGate()">授業開始を確認する</button>
   <p class="mini">約5秒ごとに自動で確認します。</p>
-  <small>Ver.1.23 全教材精密校閲版</small>
+  <small>Ver.1.24 読みスムーズ・星の応援版</small>
  </article>
 </section>
 <div class="shell" id="appShell" hidden inert><header class="top"><button class="brand" onclick="homeFromAnywhere()" aria-label="ホームへ"><span class="brand-icon">字</span><span><strong>かんじワールド</strong><small>ことばで、島をそだてよう。</small></span></button><div class="topright"><span id="classLive" class="class-live" role="status"></span><button class="pill player-pill" onclick="go('profiles')"><span id="headerHero" aria-hidden="true"></span><strong id="playerName">プレイヤー1</strong> ▾</button><button class="pill" onclick="go('grades')"><strong id="headerGrade">1年生</strong> ▾</button><button class="update-btn" id="updateButton" onclick="checkAppUpdate()">↻ アップデート</button><button class="tool" onclick="go('settings')">⚙ 保護者</button></div></header>
-<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.23 全教材精密校閲版</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
+<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.24 読みスムーズ・星の応援版</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
 <dialog id="updateDialog" class="update-dialog" aria-labelledby="updateTitle"><h2 id="updateTitle">アップデート</h2><p id="updateText" class="sub" role="status"></p><div class="quiz-actions"><button id="updateInstall" class="big-btn" hidden>更新する</button><button class="back" onclick="document.getElementById('updateDialog').close()">とじる</button></div></dialog>
 <script>
 'use strict';
@@ -551,7 +560,7 @@ const PROFILES=['プレイヤー1','プレイヤー2','プレイヤー3','プレ
 const LEVELS=[80,160,200,202,193,191];
 
 const PROFILE_LIMIT=100, NAMED_PROFILE_MODE=true;
-const RELEASE_BUILD=126, RELEASE_VERSION='1.23', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
+const RELEASE_BUILD=127, RELEASE_VERSION='1.24', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
 function cleanPlayerName(value){return typeof value==='string'?value.trim().normalize('NFC'):''}
 function validPlayerName(value){return typeof value==='string'&&value===cleanPlayerName(value)&&Array.from(value).length>=1&&Array.from(value).length<=24&&!/[\p{Cc}\p{Cf}]/u.test(value)}
 function nameKey(value){return cleanPlayerName(value).normalize('NFKC').toLocaleLowerCase('ja')}
@@ -1179,6 +1188,8 @@ let view='home',session=null,bookGrade=1,islandGrade=0,bookPage=0,bookQuery='',b
 function head(){ const icon=$('headerHero');if(icon)icon.innerHTML=isSelectable(state.active)?heroImage(heroId(),'small'):''; $('playerName').textContent=(isSelectable(state.active)?profileName():'なまえを登録');$('headerGrade').textContent=isSelectable(state.active)?p().grade+'年生':'学年未選択';$('storageStatus').textContent=storageOK?'この端末に記録を保存':'保存できません：保護者メニューからバックアップ';}
 function html(s){
  const previous=studyRenderedView,same=previous===view,sy=window.scrollY,sx=window.scrollX;
+ if(readAdvance&&(view!=='quiz'||session!==readAdvance.s||session.idx!==readAdvance.idx))readCancelAdvance();
+ if(readFxCanvas&&(view!==readFxView||session!==readFxOwner))readFxStop();
  studyCloseInfo();expStop();stopResidentMap();document.body.classList.toggle('study-mode',['quiz','labQuiz','museumQuiz','storyRiddle'].includes(view));studyRenderedView=view;
  $('screen').innerHTML=s;head();paintResidentCanvases();paintDungeonCanvases();paintBeastCanvases();paintVaultCanvases();
  // Scroll only when deliberately navigating; maintain position for same-view refreshes.
@@ -1803,6 +1814,116 @@ function renderKanaPuzzle(q){
  '<div class="kana-ops"><button class="back" onclick="undoKana()" '+(!p.typed.length?'disabled':'')+'><kbd>Backspace</kbd>一文字もどす</button><button class="back" onclick="skipRead()"><kbd>0</kbd>わからない</button>'+(p.variableLength?'<button class="back" onclick="decideKana()"><kbd>Enter</kbd>けってい</button>':'')+'</div></div>';
 }
 
+
+// Ver.1.24 reading flow: all timing is independent of grading and saved rewards.
+const READ_ADVANCE_MS={correct:450,combo:850,wrong:2400};
+let readAdvance=null,readAdvanceTimer=0;
+function readAutoEnabled(){return p().readAuto!==false}
+function readEffectsMode(){return ['normal','light','off'].includes(p().readEffects)?p().readEffects:'normal'}
+function setReadAuto(on){p().readAuto=!!on;save();renderSettings()}
+function setReadEffects(mode){if(!['normal','light','off'].includes(mode))return;p().readEffects=mode;save();renderSettings()}
+function readStreak(s){let n=0;for(let i=s.results.length-1;i>=0&&s.results[i].ok;i--)n++;return n}
+function readCancelAdvance(){clearTimeout(readAdvanceTimer);readAdvanceTimer=0;readAdvance=null}
+function readScheduleAdvance(s,ok){
+ if(!readAutoEnabled()||view!=='quiz'||session!==s||s.phase!=='feedback')return;
+ readCancelAdvance();
+ const streak=readStreak(s),combo=ok&&streak>0&&streak%5===0;
+ const t={s,idx:s.idx,profile:p(),remaining:ok?(combo?READ_ADVANCE_MS.combo:READ_ADVANCE_MS.correct):READ_ADVANCE_MS.wrong,last:performance.now()};
+ readAdvance=t;
+ function tick(){
+  if(readAdvance!==t)return;
+  if(view!=='quiz'||session!==s||s.idx!==t.idx||s.phase!=='feedback'||p()!==t.profile||!readAutoEnabled()){readCancelAdvance();return}
+  if(!classCanLearn()||$('appShell')?.hidden||$('appShell')?.inert){readCancelAdvance();return}
+  const now=performance.now();
+  // A modal or background tab must not silently advance a question.
+  const paused=document.hidden||!!document.querySelector('dialog[open]');
+  if(!paused)t.remaining-=Math.min(100,now-t.last);
+  t.last=now;
+  if(t.remaining<=0){readCancelAdvance();nextQuestion();return}
+  readAdvanceTimer=setTimeout(tick,40);
+ }
+ readAdvanceTimer=setTimeout(tick,40);
+}
+const READ_FX_PALETTE=['#fbd667','#efa950','#70c9a6','#88c9f4','#e998c8','#fff0a8'];
+let readFxCanvas=null,readFxCtx=null,readFxParticles=[],readFxRaf=0,readFxLast=0,readFxFinal=null,readFxOwner=null,readFxView='';
+function readFxMode(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||!classCanLearn()?'off':readEffectsMode()}
+function readFxStop(){
+ if(readFxRaf)cancelAnimationFrame(readFxRaf);
+ readFxRaf=0;readFxParticles=[];readFxFinal=null;readFxLast=0;readFxOwner=null;readFxView='';
+ readFxCanvas?.remove();readFxCanvas=null;readFxCtx=null;
+}
+function readFxResize(){
+ if(!readFxCanvas)return;
+ const dpr=Math.min(1.5,devicePixelRatio||1);
+ readFxCanvas.width=Math.round(innerWidth*dpr);readFxCanvas.height=Math.round(innerHeight*dpr);
+ readFxCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function readFxStart(){
+ if(!readFxCanvas){
+  readFxCanvas=document.createElement('canvas');readFxCanvas.className='read-fx-canvas';readFxCanvas.setAttribute('aria-hidden','true');
+  document.body.append(readFxCanvas);readFxCtx=readFxCanvas.getContext('2d');
+  if(!readFxCtx){readFxStop();return false}
+  readFxResize();
+ }
+ readFxOwner=session;readFxView=view;
+ if(!readFxRaf){readFxLast=performance.now();readFxRaf=requestAnimationFrame(readFxDraw)}
+ return true;
+}
+function readFxBurst(x,y,count,kind='star'){
+ const mode=readFxMode();if(mode==='off'||!readFxStart())return;
+ const cap=mode==='light'?32:120;count=Math.min(count,cap-readFxParticles.length);
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2,speed=kind==='final'?70+Math.random()*135:105+Math.random()*155;
+  readFxParticles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed*.65-75,age:0,life:.58+Math.random()*.42,size:4+Math.random()*7,angle:Math.random()*6.28,spin:(Math.random()-.5)*5,color:READ_FX_PALETTE[i%READ_FX_PALETTE.length],paper:kind==='final'&&i%3===0});
+ }
+}
+function readFxDraw(now){
+ readFxRaf=0;
+ if(readFxMode()==='off'||session!==readFxOwner||view!==readFxView){readFxStop();return}
+ const dt=Math.min(.045,(now-readFxLast)/1000);readFxLast=now;
+ const ctx=readFxCtx;ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(readFxFinal&&now>=readFxFinal.next){
+  if(now>=readFxFinal.end)readFxFinal=null;
+  else{
+   const f=readFxFinal;f.next=now+450;const count=readFxMode()==='light'?6:16;
+   readFxBurst(innerWidth*.08,innerHeight*(.30+Math.random()*.4),count,'final');
+   readFxBurst(innerWidth*.92,innerHeight*(.30+Math.random()*.4),count,'final');
+  }
+ }
+ readFxParticles=readFxParticles.filter(a=>{
+  a.age+=dt;if(a.age>=a.life)return false;
+  a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=250*dt;a.angle+=a.spin*dt;
+  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.angle);
+  ctx.globalAlpha=Math.min(.9,(1-a.age/a.life)*1.4);ctx.fillStyle=a.color;
+  if(a.paper){ctx.fillRect(-a.size*.35,-a.size*.7,a.size*.7,a.size*1.4)}
+  else{ctx.beginPath();for(let i=0;i<10;i++){const ang=-Math.PI/2+i*Math.PI/5,r=i%2?a.size*.44:a.size;const x=Math.cos(ang)*r,y=Math.sin(ang)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill()}
+  ctx.restore();return true;
+ });
+ if(readFxParticles.length||readFxFinal){if(!readFxRaf)readFxRaf=requestAnimationFrame(readFxDraw)}else readFxStop();
+}
+function readFxCorrect(s,origin){
+ const mode=readFxMode();if(mode==='off')return;
+ const r=origin||$('studySlots')?.getBoundingClientRect();if(!r)return;
+ const streak=readStreak(s),combo=streak>0&&streak%5===0;
+ readFxBurst(r.left+r.width/2,r.top+r.height/2,mode==='light'?6:24);
+ if(combo&&mode==='normal'){
+  const b=$('studyStatus')?.getBoundingClientRect();if(b){readFxBurst(b.left+16,b.top+10,18);readFxBurst(b.right-16,b.top+10,18)}
+ }
+ const hero=document.querySelector('.study-meta .hero-avatar');if(hero){hero.classList.remove('read-cheer');hero.classList.add('read-cheer')}
+}
+function readFxFinish(s){
+ if(!s.results.some(r=>r.m==='read')||readFxMode()==='off'||!s.results.length)return;
+ readFxStop();
+ if(!readFxStart())return;
+ const full=s.results.length===s.entries.length&&s.results.every(r=>r.ok),mode=readFxMode();
+ readFxBurst(innerWidth*.15,innerHeight*.48,mode==='light'?8:24,'final');
+ readFxBurst(innerWidth*.85,innerHeight*.48,mode==='light'?8:24,'final');
+ if(full)readFxFinal={next:performance.now()+500,end:performance.now()+5000};
+}
+window.addEventListener('resize',readFxResize,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)readFxStop();if(readAdvance)readAdvance.last=performance.now()});
+window.addEventListener('pagehide',()=>{readCancelAdvance();readFxStop()});
+
 // Ver.1.21 学習画面最適化: stable question shell, in-place kana input, reserved feedback.
 let studySession=null,studyIndex=-1,studyKind='',studyPhase='',studyRenderedView=null;
 function studyViewport(){
@@ -1844,7 +1965,7 @@ function updateStudyKana(){
  $('studyUndo').disabled=done||!pz.typed.length;$('studySkip').disabled=done;
  if(pz.variableLength){
   const lengths=[...new Set(pz.accepted.map(r=>[...r].length))].sort((a,b)=>a-b);
-  $('studyStage').textContent=lengths.join('・')+'文字（Enterでけってい）'+(pz.stages.length>1?' '+(stage+1)+'/'+pz.stages.length:'');
+   $('studyStage').textContent=lengths.join('・')+'文字（短い読みは決定）'+(pz.stages.length>1?' '+(stage+1)+'/'+pz.stages.length:'');
   $('studyDecide').disabled=done||!pz.typed.length;
  }
 }
@@ -1864,10 +1985,12 @@ function studyNoteMarkup(s,q){
 function studyFeedback(s,q,m){
  const done=s.phase==='feedback',r=done?s.results.at(-1):null;
  const line=r?escapeHtml(q.ans)+'（'+q.rs.map(escapeHtml).join('／')+'）'+(r.newMaster?'　★ マスター！':''):'';
+ const streak=r?.ok&&m==='read'?readStreak(s):0,combo=streak>0&&streak%5===0;
+ const auto=m==='read'&&readAutoEnabled();
  const rewards=done&&((s.beastChanges||[]).some(x=>x.idx===s.idx)||(s.vaultChanges||[]).some(x=>x.idx===s.idx)||s.advPulse?.idx===s.idx);
- $('studyStatus').className='study-status'+(r?(r.ok?' good':' bad'):'');
- $('studyStatus').innerHTML=r?'<strong>'+(r.ok?'○ できたね！':'もう一度 おぼえよう')+(rewards?'　★':'')+'</strong><span>'+line+'</span>':s.phase==='practice'?'<strong>お手本を見て、もう一度書こう。</strong>':s.phase==='reveal'?'<strong>お手本とノートを見くらべよう。</strong>':'<strong>あせらず、ていねいに。</strong><span>'+(m==='read'?'Backspace で一文字もどせるよ。':'わからないときも練習しよう。')+'</span>';
- $('nextBtn').disabled=!done;$('nextBtn').textContent=s.idx+1===s.entries.length?'Enter　けっかを見る':'Enter　つぎの問題';
+ $('studyStatus').className='study-status'+(r?(r.ok?' good':' bad'):'')+(combo?' read-combo':'');
+ $('studyStatus').innerHTML=r?'<strong>'+(r.ok?(combo?'★ '+streak+'れんぞく正解！':'○ できたね！'):'もう一度 おぼえよう')+(rewards?'　★':'')+'</strong><span>'+line+'</span>':s.phase==='practice'?'<strong>お手本を見て、もう一度書こう。</strong>':s.phase==='reveal'?'<strong>お手本とノートを見くらべよう。</strong>':'<strong>あせらず、ていねいに。</strong><span>'+(m==='read'?'Backspace で一文字もどせるよ。':'わからないときも練習しよう。')+'</span>';
+ $('nextBtn').disabled=!done;$('nextBtn').textContent=auto?(done?(s.idx+1===s.entries.length?'すぐ結果へ':'すぐ次へ'):(s.idx+1===s.entries.length?'自動で結果へ':'自動で次へ')):(s.idx+1===s.entries.length?'Enter　けっかを見る':'Enter　つぎの問題');
  $('studyInfoBtn').textContent=done?'応援・報酬':'ヒント・応援';
  $('studyScore').textContent='★ '+s.results.filter(r=>r.ok).length;
 }
@@ -1888,7 +2011,8 @@ function renderStudyQuiz(){
  }
  studyFeedback(s,q,m);
  if(fresh||studyPhase!==s.phase){
-  if(done)$('nextBtn')?.focus({preventScroll:true});
+  if(done&&kind==='read'&&readAutoEnabled())$('kanaKeypad')?.focus({preventScroll:true});
+  else if(done)$('nextBtn')?.focus({preventScroll:true});
   else if(kind==='read')$('kanaKeypad')?.focus({preventScroll:true});
   else if(kind==='hand')$('handCanvas')?.focus({preventScroll:true});
   else if(s.phase==='reveal')$('modelArea')?.focus({preventScroll:true});
@@ -1919,7 +2043,7 @@ function answerWrite(ok){if(view!=='quiz'||!session||session.phase!=='reveal'||c
 function mark(ok){
  if(!classIsLive())return;
  if(view!=='quiz'||!session||!['ask','reveal'].includes(session.phase))return;
- const s=session,{q,m}=current(),profile=p(),before=facilitySnapshot(profile),vaultBefore=vaultSnapshot(profile,before),advBefore=advSnapshot(profile,vaultBefore),beastBefore=beastStage(q.k,profile),c=profile.chars[q.k]||blankChar(),z=c[m];const now=Date.now();
+ const s=session,{q,m}=current(),profile=p(),origin=m==='read'&&ok?(document.querySelector('#kanaKeypad button[data-key="'+(KANA_KEYS[s.puzzle?.typed.at(-1)?.index]||'')+'"]')||$('studySlots'))?.getBoundingClientRect():null,before=facilitySnapshot(profile),vaultBefore=vaultSnapshot(profile,before),advBefore=advSnapshot(profile,vaultBefore),beastBefore=beastStage(q.k,profile),c=profile.chars[q.k]||blankChar(),z=c[m];const now=Date.now();
  c.words=c.words||{};const a=c.words[q.ans]||[0,0,0,0,0,0],i=m==='read'?0:3;
  if(ok){
  a[i]++;a[i+2]=now+(a[i]>=2?7:1)*DAY;z.correct++;if(z.lastWord!==q.ans)z.streak=Math.min(2,z.streak+1);z.lastWord=q.ans;z.due=now+(z.streak===2?7:1)*DAY;
@@ -1929,8 +2053,9 @@ function mark(ok){
  if(newMaster){c.mastered=true;s.newMaster.push(q.k)}
  profile.chars[q.k]=c;profile.answers++;if(ok)profile.correct++;profile.days[dateKey()]=(profile.days[dateKey()]||0)+1;
  if(newMaster)recordFacilityChanges(before,s);recordResidentAnswer(q,m,ok,s);recordSeasonAnswer(ok,s);recordDungeonAnswer(ok,s);recordCertAnswer(ok,s);recordStoryAnswer(ok,s);recordBeastAnswer(q,m,ok,s,beastBefore,profile);recordExpAnswer(ok,s);const vaultAfter=recordVaultChanges(s,vaultBefore,profile,newMaster?facilitySnapshot(profile):before);advDiff(s,advBefore,advSnapshot(profile,vaultAfter),s.idx);s.results.push({q,m,ok,newMaster});planRecord(q,m,ok,newMaster,s);s.phase='feedback';save();renderQuiz();
+ if(m==='read'){if(ok)readFxCorrect(s,origin);readScheduleAdvance(s,ok)}
 }
-function nextQuestion(){if(!classIsLive())return;if(view!=='quiz'||!session||session.phase!=='feedback')return;const s=session;if(s.idx+1>=s.entries.length){if(s.planRun){planFinish(s);return}if(s.expId){expResult(s);return}if(s.storyId){storyResult(s);return}if(s.certId){view='result';certResult(s);return}if(s.dgId){view='result';dungeonResult(s);return}p().sessions++;save();view='result';renderResult();return} s.idx++;s.phase='ask';s.typed=null;s.puzzle=null;s.hand=null;s.handResult=null;s.practiceDone=false;s.writeMode=s.planRun?s.planRun.writeMode:s.expId?(expAttempt(s.expId)?.mode||s.writeMode):s.storyId?(s.storyReview?s.writeMode:(storyAttempt(s.storyId)?.mode||s.writeMode)):s.certId?(s.certReview?s.writeMode:(certActive(s.certId)?.mode||s.writeMode)):s.dgId?(dungeonAttempt(s.dgId)?.writeMode||s.writeMode):currentWriteMode();renderQuiz()}
+function nextQuestion(){if(!classIsLive())return;if(view!=='quiz'||!session||session.phase!=='feedback')return;readCancelAdvance();const s=session;if(s.idx+1>=s.entries.length){if(s.planRun){planFinish(s);readFxFinish(s);return}if(s.expId){expResult(s);readFxFinish(s);return}if(s.storyId){storyResult(s);readFxFinish(s);return}if(s.certId){view='result';certResult(s);readFxFinish(s);return}if(s.dgId){view='result';dungeonResult(s);readFxFinish(s);return}p().sessions++;save();view='result';renderResult();readFxFinish(s);return} s.idx++;s.phase='ask';s.typed=null;s.puzzle=null;s.hand=null;s.handResult=null;s.practiceDone=false;s.writeMode=s.planRun?s.planRun.writeMode:s.expId?(expAttempt(s.expId)?.mode||s.writeMode):s.storyId?(s.storyReview?s.writeMode:(storyAttempt(s.storyId)?.mode||s.writeMode)):s.certId?(s.certReview?s.writeMode:(certActive(s.certId)?.mode||s.writeMode)):s.dgId?(dungeonAttempt(s.dgId)?.writeMode||s.writeMode):currentWriteMode();renderQuiz()}
 function renderResult(){const s=session,correct=s.results.filter(r=>r.ok).length;html('<div class="panel result"><p class="eyebrow">れんしゅう かんりょう</p><h1>よくがんばったね！</h1><div class="hero-result-pair">'+heroPair(p(),'compact')+'</div><div class="score">'+correct+' <small>/ '+s.entries.length+' 問</small></div><p class="sub">'+(correct===s.entries.length?'ぜんぶ正解！':'まちがえた漢字は、また復習しよう。')+'</p>'+(s.newMaster.length?'<div class="unlocked">★ マスターした漢字：'+s.newMaster.join('・')+'</div>':'')+facilityCelebration(s)+resResult(s)+vaultResult(s)+advResult(s)+(s.planRun||s.planGoalHit?planResult(s):'')+seasonResult(s)+beastResults(s)+'<div class="summary-list">'+s.results.map(r=>'<div><span>'+r.q.ans+'（'+r.q.r+'）</span><span>'+(r.m==='read'?'読み':'書き')+' · '+(r.ok?'○':'もう一度')+'</span></div>').join('')+'</div><div class="quiz-actions"><button class="big-btn" onclick="go(\'home\')"><span class="key-num">Enter</span> ホームへ</button><button class="big-btn secondary" onclick="go(\'island\')"><span class="key-num">I</span> 島を見る</button><button class="back" onclick="repeatSession()">R　もう1回</button></div></div>');paintFacilityCanvases();if(s.facilityChanges?.length&&!s.facilityCelebrated){s.facilityCelebrated=true;prepareHandAudio();handChime()}}
 const BOOK_PAGE_SIZE=48;
 function chooseBookGrade(g){bookGrade=g;bookPage=0;bookQuery='';bookSelected=null;view='book';renderBook()}
@@ -1959,8 +2084,8 @@ function showKanji(k){
 }
 function repeatSession(){if(session){if(session.planRun)go('studyPlan');else if(session.storyId)showStoryEpisode(session.storyId);else if(session.certId)showCertStage(session.certId);else if(session.dgId)showDungeonStage(session.dgId);else if(session.beastFocus)startBeast(session.beastFocus,session.mode,session.beastDailyFrom);else if(session.mode==='facility')startFacility(session.focusFacility);else if(session.mode==='season'){const q=SEASON_MAP.get(session.seasonId);if(seasonTask(q.id)?.completed)openSeasonMonth(q.month);else startSeasonQuest(q.id)}else if(session.mode==='quest'){if(p().resTasks?.[session.questId]?.completed)go('quests');else startQuest(session.questId)}else start(session.mode,session.focusK||null)}}
 function renderRecords(){const profile=p(),now=new Date(),year=now.getFullYear(),month=now.getMonth(),first=new Date(year,month,1),count=new Date(year,month+1,0).getDate();const cal=['日','月','火','水','木','金','土'].map(x=>'<div class="mini center">'+x+'</div>').join('')+Array(first.getDay()).fill('<div></div>').join('')+Array.from({length:count},(_,i)=>{const k=dateKey(new Date(year,month,i+1));return '<div class="day '+(profile.days[k]?'did':'')+'" title="'+(profile.days[k]||0)+'問">'+(i+1)+'</div>'}).join('');html(pagehead('がんばりの足あと')+musHomeBlock()+planHomeBlock()+advHomeBlock()+expHomeBlock()+vaultHomeBlock()+beastHomeBlock()+storyHomeBlock()+labHomeBlock()+certHomeBlock()+'<div class="stats" style="margin:0 0 15px"><div class="stat"><small>正答数</small><b>'+profile.correct+' / '+profile.answers+' <span>問</span></b></div><div class="stat"><small>正答率</small><b>'+(profile.answers?Math.round(100*profile.correct/profile.answers):0)+'<span>%</span></b></div><div class="stat"><small>完了した練習</small><b>'+profile.sessions+' <span>回</span></b></div></div><div class="record-grid"><section class="panel panel-body"><h2>学年別マスター</h2>'+[1,2,3,4,5,6].map(g=>'<div class="record-row"><b>'+g+'年生</b>'+bar(mastered(g),LEVELS[g-1])+'<span>'+mastered(g)+' / '+LEVELS[g-1]+'</span></div>').join('')+'</section><section class="panel panel-body"><h2>'+year+'年 '+(month+1)+'月</h2><div class="days">'+cal+'</div><p class="sub intro">● 緑の日は、練習した日。　通算 '+Object.keys(profile.days).length+' 日</p></section></div>')}
-function renderRules(){html(pagehead('遊び方')+'<section class="panel panel-body"><h2>漢字の歴史博物館</h2><p>ホームの2から6つの展示室へ。説明を読んで2問に挑戦しよう。1〜4またはボタンを選び、Enterで次へ。両方の問いに一度以上正解すると展示が登録されるよ。Escで一覧に戻れるよ。</p></section>'+'<section class="panel panel-body"><h2>じぶんの漢字学習計画</h2><p>ホームの1から、今日のおすすめ・週の目標・習得マップ・ふり返り・学びの記録を開けます。読み書きの目標は毎週、自分で選ぼう。休んでも過去の記録は消えません。</p></section>'+'<section class="panel panel-body"><h2>ふたりの冒険者育成</h2><p>Yで育成画面へ。これまでの学びで、二人が同じ経験値（XP）を得てLv.100まで成長するよ。職業・称号・バッジを選ぼう。学習スキルから練習へ行けるよ。協力技は問題中の考え方ヒント（認定試験は対象外）。答え・採点・得点の倍率は変えません。冬服・夏服は育成画面の立ち絵で変えられます。</p></section>'+'<section class="panel panel-body"><h2>漢字の宝物コレクション</h2><p>Zで宝物図鑑へ。探検スタンプ・物語・ダンジョン・施設の成果で240点の宝物を発見できるよ。これまでの成果も反映されます。冒険拠点では、たな6か所・家具2か所に発見した宝物をかざれます。各学年の宝物を10点集めると、その学年の部屋のもようが使えるよ。宝物は何度でもかざり直せます。</p></section>'+'<section class="panel panel-body"><h2>漢字の大冒険マップ</h2><p>Xで探検へ。矢印やテンキー2・4・6・8で歩く、または施設をタップして向かおう。施設のとなりでEnter。120か所それぞれ読み2問・書き2問に挑戦し、3問正解でスタンプ。1エリア20か所でメダル、全120で大探検マスター。初めて行く施設が未発展でも挑戦できるよ。途中から再開でき、通常の漢字の学習記録も進みます。</p></section>'+'<section class="panel panel-body"><h2>漢字の生きもの図鑑</h2><p>Nで図鑑へ。1026字それぞれの生きものに出会い、読み・書きと異なる語句の練習で育てよう。最終段階は3つの別の日の正解で達成（Ver.1.15から記録）。日替わり観察をしなくても育つよ。日替わりは各日の最初に観察を開くと登録されるよ。</p></section>'+'<section class="panel panel-body"><h2>漢字の冒険物語</h2><p>Oで物語へ。謎を解いて、読み3問・書き2問の試練に挑戦。4問以上で宝物を獲得できます。途中でやめても、答えは保存されます。</p></section><section class="panel panel-body"><h2>漢字・ことばの研究所</h2><p>Kで研究所へ。6研究室の問題に数字キー・タッチで答えよう。8問以上で研究カード、全問正解で金の星。途中から再開・復習ができます。</p></section><div class="panel panel-body rules"><section><h2>1. れんしゅうする</h2><ul><li>読み：9個のひらがなから、線のついた語句全体の読みを一文字ずつ作ろう。テンキーの1〜9（上から7・8・9、4・5・6、1・2・3）または画面の文字ボタンを押してね。使った文字は消え、最後の文字で自動採点。Backspaceで一文字もどす。0で「わからない」。長い読みは途中で文字のボタンが入れ替わるよ。</li><li>書き取り：□に入る漢字を画面に手書きしてEnterで判定。Backspaceで一画戻す、Deleteで全部消す、0でわからない。ホームのTで手書き／ノートを切り替える。ノートでは従来通りEnterでお手本、Yで○、Nでもう一度。</li><li>ミックス：読みと書きを交互に10問。</li><li>復習：復習時期を迎えた漢字（ない場合は苦手や未学習の漢字）を優先する。</li><li>答え合わせのあと、Enterで次に進む。Escでホームへ戻る。Backspaceは入力した文字を消すキー。Tab・Enterで画面のボタンも操作できる。</li></ul></section><section><h2>2. マスターする</h2><p>同じ漢字について、異なる語句の読みを2回連続で正解し、異なる語句の書き取りも2回連続で正解すると、その漢字がマスターになるよ。各語句の正答数も図鑑に記録されるよ。間違えた力はもう一度練習しよう。マスター済みの印と島の建物はなくならないよ。</p></section><section><h2>3. 島をそだてる</h2><p>6つのエリアに20施設ずつ、全部で120施設あるよ。解放漢字をマスターするとLv.1が誕生。関連漢字と学年マスター率を達成するとLv.5まで発展するよ。Iで島、Lで施設図鑑、Qで目標施設の練習。図鑑から発展させたい施設を選べるよ。休んでも施設はなくならないよ。</p></section><section><h2>4. 住民と冒険する</h2><p>施設が建つと住民が来るよ。Vで住民図鑑、好きな住民をあいぼうにできるよ。正解で1XP（同じ語句・出題形式は1日1回）、住民のお願いは5・7・10XP、日替わり依頼は3XP。Jで依頼を選ぼう。まちがえた問題はあとから再挑戦できるよ。住民は休んでもいなくならないよ。Lv.5は90XPで達成。まだ住民がいないときの日替わり報酬は、最初に出会う住民に渡すよ。</p></section><section><h2>5. 四季のイベント</h2><p>Eで季節イベントへ。1〜12月に10依頼ずつ、全部で120依頼。各依頼の5問を正解するとスタンプと初回5XP（上限まで）がもらえ、月の10依頼を達成すると記念品を獲得できるよ。今月以外もいつでも挑戦・復習できるよ。月が変わっても成果は消えない。記念品12種類で四季の漢字マスター！　イベント画面の左右キーで月を切り替えられるよ。</p></section><section><h2>保護者の方へ</h2><p>現行の教育漢字1,026字（1年80・2年160・3年200・4年202・5年193・6年191字）と、'+QUESTION_COUNT.toLocaleString()+'語句・例文を収録しています。各字の音訓を掲載し、各字に最低2つの具体的な文脈での用例を用意しました。一般的な読み方が1種類だけの場合は異なる実在語句で練習します。全語句モードと基本モード（学年内の語を優先し、必要に応じ発展語を含む）を切り替えられます。読みの問題はテンキー9文字パズル式です。手書きは1,026字の筆画テンプレートを比較するオフライン認識です。認識できない場合は誤答扱いにしません。ノートは自己採点です。図鑑で筆順・なぞり書きの練習ができます。厳しい判定では筆順も参考にしますが、認識には限界があり、教師による字形評価と同等ではありません。記録は利用しているブラウザに保存されます。保護者メニューからバックアップを保存できます。</p><p class="sub">手書き筆画データ：<a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG</a> © Ulrich Apel and contributors（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>）。SVGの筆画パスをポリラインに変換・量子化。改変した筆画データも同ライセンスで提供。文字認識処理と学習記録は端末内で完結します。</p><p class="sub">学年配当：文部科学省「小学校学習指導要領（平成29年告示）」別表　学年別漢字配当表。照合データ：mimneko/kanji-data（教育漢字.csv）。</p><p class="sub">音訓・語句データ：<a href="https://github.com/st-man-hori/kyoiku-kanji-api" target="_blank" rel="noopener noreferrer">kyoiku-kanji-api</a>（Kanji alive に基づく CC BY 4.0）。元データ：<a href="https://kanjialive.com/credits/" target="_blank" rel="noopener noreferrer">Kanji alive</a>。読み・語句の選択、補足語句、出題形式・例文の付加等を改変。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。</p><p class="sub">一部の例文：Tatoeba.org and its contributors (<a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener noreferrer">CC BY 2.0 FR</a>)。各例文の出典番号から原文と作者を確認できます。その他は学習用に作成した例文（語句の意味を調べる練習文を含む）です。自動選定・作成した例文を含み、全例文の人による校閲は未実施です。</p></section></div>')}
-function renderSettings(){html(pagehead('保護者メニュー')+gradeSettingsMarkup()+'<div class="panel panel-body rules"><h2>書き取りの設定</h2><p class="sub">このプレイヤーの設定</p><div class="write-settings">'+['hand','note'].map(m=>'<button class="tab '+(m===currentWriteMode()?'active':'')+'" onclick="setWriteMode(\''+m+'\')">'+(m==='hand'?'手書き':'ノート')+'</button>').join('')+'</div><h3>手書き判定</h3><div class="write-settings">'+Object.keys(HW_LEVEL_LABEL).map(l=>'<button class="tab '+(l===handLevel()?'active':'')+'" onclick="setHandLevel(\''+l+'\')">'+HW_LEVEL_LABEL[l]+'</button>').join('')+'</div><p class="sub">「きびしい」は画数と筆順も確認。認識できないときは誤答にせず書き直しを促します。</p><button class="back" onclick="setHandSound('+(p().handSound===false?'true':'false')+')">正解音：'+(p().handSound===false?'オフ':'オン')+' ⇄</button><button class="back" onclick="setResMotion('+(p().resMotion===false?'true':'false')+')">住民の動き：'+(p().resMotion===false?'オフ':'オン')+' ⇄</button><h2 style="margin-top:20px">学習記録の管理</h2><p class="sub intro">この端末の全プレイヤーの記録をJSONファイルで保存・復元できます。名前と学習記録は外部へ送信されません。バックアップには全プレイヤーの名前と記録が含まれます。</p><div class="quiz-actions"><button class="big-btn" onclick="exportSave()">バックアップを保存</button><button class="big-btn secondary" onclick="document.getElementById(\'importFile\').click()">バックアップを読み込む</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importSave(event)"></div><p class="notice">読み込みを実行すると、現在の全員分の記録がファイルの内容に置き換わります。先にバックアップを保存してください。</p><p class="sub intro" id="importStatus"></p></div>')}
+function renderRules(){html(pagehead('遊び方')+'<section class="panel panel-body"><h2>漢字の歴史博物館</h2><p>ホームの2から6つの展示室へ。説明を読んで2問に挑戦しよう。1〜4またはボタンを選び、Enterで次へ。両方の問いに一度以上正解すると展示が登録されるよ。Escで一覧に戻れるよ。</p></section>'+'<section class="panel panel-body"><h2>じぶんの漢字学習計画</h2><p>ホームの1から、今日のおすすめ・週の目標・習得マップ・ふり返り・学びの記録を開けます。読み書きの目標は毎週、自分で選ぼう。休んでも過去の記録は消えません。</p></section>'+'<section class="panel panel-body"><h2>ふたりの冒険者育成</h2><p>Yで育成画面へ。これまでの学びで、二人が同じ経験値（XP）を得てLv.100まで成長するよ。職業・称号・バッジを選ぼう。学習スキルから練習へ行けるよ。協力技は問題中の考え方ヒント（認定試験は対象外）。答え・採点・得点の倍率は変えません。冬服・夏服は育成画面の立ち絵で変えられます。</p></section>'+'<section class="panel panel-body"><h2>漢字の宝物コレクション</h2><p>Zで宝物図鑑へ。探検スタンプ・物語・ダンジョン・施設の成果で240点の宝物を発見できるよ。これまでの成果も反映されます。冒険拠点では、たな6か所・家具2か所に発見した宝物をかざれます。各学年の宝物を10点集めると、その学年の部屋のもようが使えるよ。宝物は何度でもかざり直せます。</p></section>'+'<section class="panel panel-body"><h2>漢字の大冒険マップ</h2><p>Xで探検へ。矢印やテンキー2・4・6・8で歩く、または施設をタップして向かおう。施設のとなりでEnter。120か所それぞれ読み2問・書き2問に挑戦し、3問正解でスタンプ。1エリア20か所でメダル、全120で大探検マスター。初めて行く施設が未発展でも挑戦できるよ。途中から再開でき、通常の漢字の学習記録も進みます。</p></section>'+'<section class="panel panel-body"><h2>漢字の生きもの図鑑</h2><p>Nで図鑑へ。1026字それぞれの生きものに出会い、読み・書きと異なる語句の練習で育てよう。最終段階は3つの別の日の正解で達成（Ver.1.15から記録）。日替わり観察をしなくても育つよ。日替わりは各日の最初に観察を開くと登録されるよ。</p></section>'+'<section class="panel panel-body"><h2>漢字の冒険物語</h2><p>Oで物語へ。謎を解いて、読み3問・書き2問の試練に挑戦。4問以上で宝物を獲得できます。途中でやめても、答えは保存されます。</p></section><section class="panel panel-body"><h2>漢字・ことばの研究所</h2><p>Kで研究所へ。6研究室の問題に数字キー・タッチで答えよう。8問以上で研究カード、全問正解で金の星。途中から再開・復習ができます。</p></section><div class="panel panel-body rules"><section><h2>1. れんしゅうする</h2><ul><li>読み：9個のひらがなから、線のついた語句全体の読みを一文字ずつ作ろう。テンキーの1〜9（上から7・8・9、4・5・6、1・2・3）または画面の文字ボタンを押してね。使った文字は消え、最後の文字で自動採点。Backspaceで一文字もどす。0で「わからない」。長い読みは途中で文字のボタンが入れ替わるよ。</li><li>書き取り：□に入る漢字を画面に手書きしてEnterで判定。Backspaceで一画戻す、Deleteで全部消す、0でわからない。ホームのTで手書き／ノートを切り替える。ノートでは従来通りEnterでお手本、Yで○、Nでもう一度。</li><li>ミックス：読みと書きを交互に10問。</li><li>復習：復習時期を迎えた漢字（ない場合は苦手や未学習の漢字）を優先する。</li><li>読みは答え合わせのあと自動で次の問題へ。正解の読みが別の正解の途中までと同じときは「けってい」で確定できるよ。書き取りは今まで通りEnterで次へ。Escでホームへ戻る。Backspaceは入力した文字を消すキー。Tab・Enterで画面のボタンも操作できる。</li></ul></section><section><h2>2. マスターする</h2><p>同じ漢字について、異なる語句の読みを2回連続で正解し、異なる語句の書き取りも2回連続で正解すると、その漢字がマスターになるよ。各語句の正答数も図鑑に記録されるよ。間違えた力はもう一度練習しよう。マスター済みの印と島の建物はなくならないよ。</p></section><section><h2>3. 島をそだてる</h2><p>6つのエリアに20施設ずつ、全部で120施設あるよ。解放漢字をマスターするとLv.1が誕生。関連漢字と学年マスター率を達成するとLv.5まで発展するよ。Iで島、Lで施設図鑑、Qで目標施設の練習。図鑑から発展させたい施設を選べるよ。休んでも施設はなくならないよ。</p></section><section><h2>4. 住民と冒険する</h2><p>施設が建つと住民が来るよ。Vで住民図鑑、好きな住民をあいぼうにできるよ。正解で1XP（同じ語句・出題形式は1日1回）、住民のお願いは5・7・10XP、日替わり依頼は3XP。Jで依頼を選ぼう。まちがえた問題はあとから再挑戦できるよ。住民は休んでもいなくならないよ。Lv.5は90XPで達成。まだ住民がいないときの日替わり報酬は、最初に出会う住民に渡すよ。</p></section><section><h2>5. 四季のイベント</h2><p>Eで季節イベントへ。1〜12月に10依頼ずつ、全部で120依頼。各依頼の5問を正解するとスタンプと初回5XP（上限まで）がもらえ、月の10依頼を達成すると記念品を獲得できるよ。今月以外もいつでも挑戦・復習できるよ。月が変わっても成果は消えない。記念品12種類で四季の漢字マスター！　イベント画面の左右キーで月を切り替えられるよ。</p></section><section><h2>保護者の方へ</h2><p>現行の教育漢字1,026字（1年80・2年160・3年200・4年202・5年193・6年191字）と、'+QUESTION_COUNT.toLocaleString()+'語句・例文を収録しています。各字の音訓を掲載し、各字に最低2つの具体的な文脈での用例を用意しました。一般的な読み方が1種類だけの場合は異なる実在語句で練習します。全語句モードと基本モード（学年内の語を優先し、必要に応じ発展語を含む）を切り替えられます。読みの問題はテンキー9文字パズル式です。手書きは1,026字の筆画テンプレートを比較するオフライン認識です。認識できない場合は誤答扱いにしません。ノートは自己採点です。図鑑で筆順・なぞり書きの練習ができます。厳しい判定では筆順も参考にしますが、認識には限界があり、教師による字形評価と同等ではありません。記録は利用しているブラウザに保存されます。保護者メニューからバックアップを保存できます。</p><p class="sub">手書き筆画データ：<a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG</a> © Ulrich Apel and contributors（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>）。SVGの筆画パスをポリラインに変換・量子化。改変した筆画データも同ライセンスで提供。文字認識処理と学習記録は端末内で完結します。</p><p class="sub">学年配当：文部科学省「小学校学習指導要領（平成29年告示）」別表　学年別漢字配当表。照合データ：mimneko/kanji-data（教育漢字.csv）。</p><p class="sub">音訓・語句データ：<a href="https://github.com/st-man-hori/kyoiku-kanji-api" target="_blank" rel="noopener noreferrer">kyoiku-kanji-api</a>（Kanji alive に基づく CC BY 4.0）。元データ：<a href="https://kanjialive.com/credits/" target="_blank" rel="noopener noreferrer">Kanji alive</a>。読み・語句の選択、補足語句、出題形式・例文の付加等を改変。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。</p><p class="sub">一部の例文：Tatoeba.org and its contributors (<a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener noreferrer">CC BY 2.0 FR</a>)。各例文の出典番号から原文と作者を確認できます。その他は学習用に作成した例文（語句の意味を調べる練習文を含む）です。自動選定・作成した例文を含み、全例文の人による校閲は未実施です。</p></section></div>')}
+function renderSettings(){html(pagehead('保護者メニュー')+gradeSettingsMarkup()+'<div class="panel panel-body rules"><h2>書き取りの設定</h2><p class="sub">このプレイヤーの設定</p><div class="write-settings">'+['hand','note'].map(m=>'<button class="tab '+(m===currentWriteMode()?'active':'')+'" onclick="setWriteMode(\''+m+'\')">'+(m==='hand'?'手書き':'ノート')+'</button>').join('')+'</div><h3>手書き判定</h3><div class="write-settings">'+Object.keys(HW_LEVEL_LABEL).map(l=>'<button class="tab '+(l===handLevel()?'active':'')+'" onclick="setHandLevel(\''+l+'\')">'+HW_LEVEL_LABEL[l]+'</button>').join('')+'</div><p class="sub">「きびしい」は画数と筆順も確認。認識できないときは誤答にせず書き直しを促します。</p><button class="back" onclick="setHandSound('+(p().handSound===false?'true':'false')+')">正解音：'+(p().handSound===false?'オフ':'オン')+' ⇄</button><button class="back" onclick="setResMotion('+(p().resMotion===false?'true':'false')+')">住民の動き：'+(p().resMotion===false?'オフ':'オン')+' ⇄</button><h2 style="margin-top:20px">読みの設定</h2><p class="sub">正解はすぐ次へ、誤答は読みを確認してから次へ進みます。</p><button class="back" onclick="setReadAuto('+(readAutoEnabled()?'false':'true')+')">読みの自動送り：'+(readAutoEnabled()?'オン':'オフ')+' ⇄</button><h3>星・紙吹雪の演出</h3><div class="write-settings">'+['normal','light','off'].map(m=>'<button class="tab '+(readEffectsMode()===m?'active':'')+'" onclick="setReadEffects(\''+m+'\')">'+({normal:'通常',light:'軽量',off:'オフ'}[m])+'</button>').join('')+'</div><h2 style="margin-top:20px">学習記録の管理</h2><p class="sub intro">この端末の全プレイヤーの記録をJSONファイルで保存・復元できます。名前と学習記録は外部へ送信されません。バックアップには全プレイヤーの名前と記録が含まれます。</p><div class="quiz-actions"><button class="big-btn" onclick="exportSave()">バックアップを保存</button><button class="big-btn secondary" onclick="document.getElementById(\'importFile\').click()">バックアップを読み込む</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importSave(event)"></div><p class="notice">読み込みを実行すると、現在の全員分の記録がファイルの内容に置き換わります。先にバックアップを保存してください。</p><p class="sub intro" id="importStatus"></p></div>')}
 function exportSave(){const b=new Blob([JSON.stringify(state)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='kanji-world-backup-'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function importSave(e){const file=e.target.files[0];if(!file)return;try{if(file.size>12000000)throw Error();const x=JSON.parse(await file.text());if(!validState(x))throw Error();if(!confirm('この端末の全プレイヤーの現在の記録を、このバックアップに置き換えますか？'))return;state=x;storageOK=true;save();renderSettings();$('importStatus').textContent='読み込みました。'}catch(err){$('importStatus').textContent='読み込めません。このアプリの正しいバックアップか確認してください。'}finally{e.target.value=''}}
 document.addEventListener('keydown',e=>{
