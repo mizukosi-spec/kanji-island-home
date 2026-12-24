@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>かんじワールド 家庭版</title>
-<meta name="kanji-world-release" content="139|1.28.2">
+<meta name="kanji-world-release" content="140|1.28.3">
 <style>
 :root{--ink:#253c39;--muted:#607773;--paper:#fcfbf5;--cream:#f2f0e5;--green:#2b7b62;--dark:#225447;--mint:#e5f0e5;--gold:#eebd58;--blue:#dceeea;--line:#dce2d5;--shadow:0 5px 18px #34584d12}
 *{box-sizing:border-box}body{margin:0;background:#e8eee5;color:var(--ink);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-weight:600}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:3px solid #e1a934;outline-offset:3px}button:hover{filter:brightness(.97)}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.55;transform:none}.shell{max-width:1440px;margin:auto;min-height:100vh;padding:18px 32px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0 18px;border-bottom:1px solid #cbdbcd}.brand{display:flex;gap:12px;align-items:center}.brand-icon{display:grid;place-items:center;width:48px;height:48px;background:#286a56;color:#fff;border-radius:14px;font-size:28px;box-shadow:0 3px #174b3b}.brand strong{font-size:24px;letter-spacing:.03em;display:block;line-height:1.25}.brand small{font-size:12px;color:var(--muted)}.topright{display:flex;gap:8px;align-items:center}.pill{background:var(--paper);padding:9px 14px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.pill strong{color:var(--green)}.tool{font-size:13px;color:var(--muted);padding:10px}.screen{margin-top:22px}.hero{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(0,1.5fr);gap:20px;align-items:stretch}.panel{background:var(--paper);border:1px solid #d9e2d6;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.panel-body{padding:22px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.1em;font-weight:800;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4}h2{font-size:24px}h3{font-size:17px}.sub{color:var(--muted);font-size:14px;line-height:1.7}.intro{margin:5px 0 15px}.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.menu-key{min-height:89px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:10px 11px;background:#f0f2ea;border:1px solid #dae2d6;border-radius:14px;box-shadow:0 3px #dce2d6;position:relative;overflow:hidden}.menu-key.primary{background:#e1efe1;border-color:#c9ddc8;box-shadow:0 3px #c9ddc8}.menu-key.primary:nth-child(2){background:#e9ebd9;border-color:#d1d9c5;box-shadow:0 3px #d1d9c5}.menu-key.primary:nth-child(3){background:#f5e8cb;border-color:#e8dbb8;box-shadow:0 3px #e8dbb8}.key-num{font-size:13px;display:grid;place-items:center;border-radius:7px;background:#fff9;color:var(--green);height:23px;min-width:25px;font-weight:900}.menu-key strong{line-height:1.35;font-size:16px}.menu-key small{font-size:11px;color:#527063}.bottom-key{margin-top:12px;width:100%;padding:12px;background:#f0f2ea;border:1px solid #dce2d6;border-radius:12px;color:var(--green);text-align:left}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px 13px}.map-head h2{font-size:22px}.map-wrap{background:#9dd4d5;position:relative;overflow:hidden;border-top:1px solid #c5dcd4;border-bottom:1px solid #b7d5cb;min-height:240px}.map-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.map-caption{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 22px}.progress{height:10px;border-radius:20px;background:#e3e8df;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#489475,#80ad76);transition:width .25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:16px;background:var(--paper);border-radius:16px;border:1px solid var(--line)}.stat small{color:var(--muted);font-size:12px}.stat b{display:block;font-size:27px;color:#255f4f;margin-top:3px}.stat b span{font-size:13px}.footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:17px 5px 0;align-items:center;gap:8px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.back{background:#f7f8f0;border:1px solid var(--line);border-radius:11px;padding:10px 14px;white-space:nowrap}.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.grade-card{padding:22px;text-align:left;border-radius:18px;background:#fcfbf5;border:1px solid var(--line);box-shadow:var(--shadow)}.grade-card.selected{border:2px solid var(--green);background:#edf4e9}.grade-card strong{font-size:26px;display:block;margin:8px 0}.grade-card .key-num{background:#e0eee1}.grade-card p{margin:10px 0 8px}.grade-card .progress{margin-top:15px}.quiz-wrap{max-width:1000px;margin:auto}.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:13px}.quiz-top .progress{flex:1}.quiz-card{padding:26px 35px;min-height:430px;text-align:center}.q-meta{color:#3f775f;font-size:14px}.sentence{font-size:clamp(26px,5vw,48px);line-height:1.65;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;margin:20px 0 22px;letter-spacing:.025em}.target{color:#23755a;display:inline-block;border-bottom:4px solid #4b9d78;padding:0 4px;line-height:1.28}.instruction{font-size:18px;color:var(--muted);margin:7px 0 12px}.choice-grid{max-width:650px;margin:15px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:flex;align-items:center;gap:12px;border:1px solid #d5e0d5;border-radius:13px;min-height:71px;background:#f4f5ed;padding:10px 14px;box-shadow:0 3px #dce3d7;text-align:left;font-size:clamp(20px,3vw,29px)}.choice .key-num{background:#e1e8dc;flex-shrink:0}.choice.right{background:#daf0dc;border-color:#77b489;box-shadow:0 3px #acd1ac}.choice.wrong{background:#f9edcf;border-color:#eac977;box-shadow:0 3px #eadcb6}.feedback{margin:14px auto 0;max-width:650px;padding:15px;background:#edf3e8;border-radius:12px;line-height:1.7}.feedback.bad{background:#f7efda}.feedback strong{font-size:21px}.big-btn{padding:14px 24px;border-radius:13px;background:var(--green);color:white;box-shadow:0 4px #1d5c49;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:12px}.big-btn .key-num{color:#fff;background:#ffffff33}.big-btn.secondary{background:#f2e8cf;color:#785c2c;box-shadow:0 4px #e2d4b0}.quiz-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.model-area{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:15px auto}.model{height:106px;width:106px;background:linear-gradient(90deg,transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),#fff;border:2px solid #a9c2ab;display:grid;place-items:center;font-family:"UD Digi Kyokasho NK-R","教科書体","Yu Mincho",serif;font-size:72px;line-height:1;color:#223d33}.notebook{background:#f6f1e0;border:1px solid #e8dec1;max-width:650px;margin:14px auto;padding:25px;border-radius:12px;color:#817542;font-size:16px;line-height:1.8}.result{text-align:center;padding:32px}.score{font-size:64px;color:#2e8769;font-weight:900;margin:12px 0}.score small{font-size:25px}.unlocked{margin:15px auto;padding:12px;background:#fff2d0;border-radius:12px;color:#856223;max-width:680px}.list-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.kanji-card{border:1px solid var(--line);border-radius:12px;background:#f9faf4;padding:11px 7px;text-align:center;min-height:100px}.kanji-card.mastered{background:#e1f0df;border-color:#98be99}.kanji-card .kanji{font:800 35px "UD Digi Kyokasho NK-R","Yu Gothic",sans-serif;display:block}.mini{font-size:11px;color:var(--muted);margin:3px 0}.dots{display:flex;gap:3px;justify-content:center;margin:4px 0}.dot{width:9px;height:9px;background:#dbe1d7;border-radius:50%}.dot.on{background:#3b9d75}.dot.write.on{background:#d59a41}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.tab{border:1px solid var(--line);background:#f2f4ec;border-radius:10px;padding:8px 13px}.tab.active{background:#2b7b62;color:#fff;border-color:#2b7b62}.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.record-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.record-row .progress{flex:1}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}.day{min-height:35px;display:grid;place-items:center;background:#edf0e8;border-radius:7px;font-size:12px}.day.did{background:#79b28b;color:#fff}.rewards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.reward{background:#eff1e9;padding:12px;border-radius:12px;border:1px solid #dce2d6;min-height:77px}.reward.on{background:#e4f1df;border-color:#b5d2ad}.reward strong{display:block;font-size:15px;margin:4px 0}.reward small{font-size:12px;color:var(--muted)}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.profile-btn{padding:23px 14px;text-align:left;background:#f9faf3;border:1px solid var(--line);border-radius:14px}.profile-btn b{display:block;font-size:22px;margin:8px 0}.rules{line-height:1.8;max-width:850px;margin:auto}.rules section{margin:18px 0}.rules ul{padding-left:23px}.notice{color:#986023;font-size:13px;padding:10px;background:#fff2dc;border-radius:10px;margin-top:10px}.hidden{display:none!important}.center{text-align:center}.summary-list{margin:14px auto;max-width:650px;display:grid;gap:5px;text-align:left}.summary-list div{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}@media(max-width:900px){.shell{padding:13px 16px}.hero{grid-template-columns:1fr 1.15fr;gap:12px}.panel-body{padding:16px}.menu-key{min-height:78px;padding:8px}.menu-key strong{font-size:13px}.menu-key small{font-size:10px}.map-head,.map-caption{padding:13px}.list-grid{grid-template-columns:repeat(6,1fr)}}@media(max-width:720px){.top{align-items:flex-start}.brand strong{font-size:19px}.brand-icon{width:39px;height:39px;font-size:23px}.brand small,.topright .tool{display:none}.pill{font-size:12px;padding:8px}.screen{margin-top:14px}.hero{grid-template-columns:1fr}.menu-key{min-height:77px}.menu-key strong{font-size:16px}.stats{gap:8px}.stat{padding:10px}.stat b{font-size:21px}.grade-grid,.profile-grid{grid-template-columns:repeat(3,1fr)}.grade-card{padding:11px}.grade-card strong{font-size:19px}.quiz-card{padding:16px 12px;min-height:0}.choice{padding:7px 8px;min-height:60px}.model{height:84px;width:84px;font-size:54px}.list-grid{grid-template-columns:repeat(4,1fr)}.record-grid{grid-template-columns:1fr}.rewards{grid-template-columns:repeat(2,1fr)}.map-wrap{min-height:0}.pagehead h1{font-size:22px}.footer{font-size:11px}.brand{gap:6px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -786,6 +786,18 @@ body:not(.inkLeft) .study-hand-input{flex-direction:row-reverse}
  body.inkLeft .hw-study>.hand-input{order:-1}
 }
 .study-hand-tools{max-height:100%;overflow:auto}
+</style><style>.inkTools button.pcLaunch{min-height:36px;padding:4px 9px;font-size:14px;color:#155c51;background:#fff;border:1px solid #74aa99;box-shadow:none;border-radius:9px;touch-action:manipulation}
+#penCheck{box-sizing:border-box;width:min(490px,95vw);max-height:94dvh;overflow:auto;padding:18px;border:0;border-radius:20px;color:#193e39;text-align:center;background:#fffef7;font-size:16px}
+#penCheck::backdrop{background:#102d30aa}
+#penCheck h2,#penCheck p{margin:5px 0 10px;line-height:1.55}
+#penCheck .pcPad{position:relative;background:white;border:2px dashed #438a7c;border-radius:14px;overflow:hidden}
+#penCheck canvas{width:100%;height:clamp(95px,24vh,175px);display:block;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#penCheck .pcPad span{position:absolute;inset:44% 0 auto;pointer-events:none;color:#607877}
+#penCheck .pcResult{background:#e2f5ec;padding:10px;margin:12px 0;border-radius:12px}
+#penCheck b{font-size:21px}
+#penCheck small{display:block;line-height:1.5}
+#penCheck .pcActions{display:flex;justify-content:center;gap:12px;margin-top:12px}
+#penCheck button{min-height:44px;font-size:16px;padding:8px 15px}
 </style>
 <!-- 家庭版PWA v1.0 --><link rel="manifest" href="pwa-manifest.webmanifest"><link rel="icon" href="pwa-icon-192.png"><link rel="apple-touch-icon" href="pwa-icon-192.png"><script defer src="pwa-register.js"></script>
 </head>
@@ -800,11 +812,11 @@ body:not(.inkLeft) .study-hand-input{flex-direction:row-reverse}
   <p class="sub">これまでの学習記録や島の住民・施設は、そのまま残るよ。</p>
   <button class="big-btn" id="classGateRetry" onclick="refreshClassGate()">授業開始を確認する</button>
   <p class="mini">約5秒ごとに自動で確認します。</p>
-  <small>Ver.1.28.2 新しい漢字の学校</small>
+  <small>Ver.1.28.3 新しい漢字の学校</small>
  </article>
 </section>
 <div class="shell" id="appShell" hidden inert><header class="top"><button class="brand" onclick="homeFromAnywhere()" aria-label="ホームへ"><span class="brand-icon">字</span><span><strong>かんじワールド</strong><small>ことばで、島をそだてよう。</small></span></button><div class="topright"><span id="classLive" class="class-live" role="status"></span><button class="pill player-pill" onclick="go('profiles')"><span id="headerHero" aria-hidden="true"></span><strong id="playerName">プレイヤー1</strong> ▾</button><button class="pill" onclick="go('grades')"><strong id="headerGrade">1年生</strong> ▾</button><a class="kw126-portal" id="kw126Portal" href="#" aria-label="ポータルへ戻る">↩ ポータル</a><button class="update-btn" id="updateButton" onclick="checkAppUpdate()">↻ アップデート</button><button class="tool" onclick="go('settings')">⚙ 保護者</button></div></header>
-<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.28.2 新しい漢字の学校</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
+<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.28.3 新しい漢字の学校</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
 <dialog id="updateDialog" class="update-dialog" aria-labelledby="updateTitle"><h2 id="updateTitle">アップデート</h2><p id="updateText" class="sub" role="status"></p><div class="quiz-actions"><button id="updateInstall" class="big-btn" hidden>更新する</button><button class="back" onclick="document.getElementById('updateDialog').close()">とじる</button></div></dialog>
 <script>
 'use strict';
@@ -820,7 +832,7 @@ const PROFILES=['プレイヤー1','プレイヤー2','プレイヤー3','プレ
 const LEVELS=[80,160,200,202,193,191];
 
 const PROFILE_LIMIT=100, NAMED_PROFILE_MODE=true;
-const RELEASE_BUILD=139, RELEASE_VERSION='1.28.2', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
+const RELEASE_BUILD=140, RELEASE_VERSION='1.28.3', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
 function cleanPlayerName(value){return typeof value==='string'?value.trim().normalize('NFC'):''}
 function validPlayerName(value){return typeof value==='string'&&value===cleanPlayerName(value)&&Array.from(value).length>=1&&Array.from(value).length<=24&&!/[\p{Cc}\p{Cf}]/u.test(value)}
 function nameKey(value){return cleanPlayerName(value).normalize('NFKC').toLocaleLowerCase('ja')}
@@ -1483,8 +1495,53 @@ const inkMode=()=>Object.hasOwn(inkModes,p().inkMode)?p().inkMode:'auto';
 const inkLeft=()=>p().inkSide==='left';
 let inkArea=null,inkPointer=null,inkUntil=0;
 const inkBlocked=new Set(),inkClicks=new Set();
+function penCheckResult(type){
+ switch(type){
+ case 'pen':return ['ペン として にんしき','「ペンせんよう」が つかえるよ。手を おいて かく ときに おすすめだよ。']
+ case 'touch':return ['ゆび として にんしき','ペンで さわっても この けっかなら、「ゆびで かく」を えらぼう。手を うかせて かいてね。']
+ case 'mouse':return ['マウス として にんしき','マウスや タッチパッドを つかわず、がめんに ペンさきで さわってね。']
+ default:return ['しゅるいが わからないよ','ペンさきだけで もう いちど ためしてね。']
+ }
+}
+function closePenCheck(){
+ const dialog=document.querySelector('dialog#penCheck[open]');
+ if(dialog)dialog.close()
+}
+function openPenCheck(){
+ if(!classCanLearn()||inkPointer||document.querySelector('dialog[open]'))return;
+ const d=document.createElement('dialog');
+ d.id='penCheck';d.setAttribute('aria-labelledby','penCheckTitle');
+ d.innerHTML=`<h2 id="penCheckTitle">ペンチェック</h2>
+ <p>手を うかせて、ペンさきだけで わくの 中に せんを かいてね。</p>
+ <div class="pcPad"><span>ここに かこう</span><canvas width="880" height="320" aria-label="ペンを ためす ところ"></canvas></div>
+ <div class="pcResult" role="status" aria-live="polite"><b></b><p></p></div>
+ <small>ブラウザに とどいた 入力の しゅるいを しらべるよ。せっていや 学しゅうの きろくは かわらないよ。</small>
+ <div class="pcActions"><button type="button" class="back">もう いちど</button><button type="button" class="big-btn">とじる</button></div>`;
+ const canvas=d.querySelector('canvas'),ctx=canvas.getContext('2d'),hint=d.querySelector('span'),label=d.querySelector('b'),note=d.querySelector('.pcResult p');
+ let id=null,locked=false;
+ function reset(){
+  if(id!==null)return;
+  locked=false;ctx.clearRect(0,0,880,320);hint.hidden=false;
+  label.textContent='まだ しらべて いないよ';note.textContent='はじめに さわった ものを しらべるよ。'
+ }
+ function xy(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*880/r.width,(e.clientY-r.top)*320/r.height]}
+ canvas.onpointerdown=e=>{
+  e.preventDefault();if(locked||!classCanLearn())return;
+  locked=true;id=e.pointerId;hint.hidden=true;
+  try{canvas.setPointerCapture(id)}catch{}
+  const [title,tip]=penCheckResult(e.pointerType);
+  label.textContent=title;note.textContent=tip;
+  const [x,y]=xy(e);ctx.strokeStyle='#146f63';ctx.lineWidth=9;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.1,y);ctx.stroke()
+ };
+ canvas.onpointermove=e=>{if(e.pointerId===id){ctx.lineTo(...xy(e));ctx.stroke()}};
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===id)id=null};
+ canvas.oncontextmenu=e=>e.preventDefault();
+ d.querySelector('.back').onclick=reset;d.querySelector('.big-btn').onclick=()=>d.close();
+ d.onclose=()=>d.remove();document.body.appendChild(d);reset();d.showModal()
+}
+
 function inkTools(){
- return '<div class="inkTools"><select aria-label="かきかたを えらぶ" onchange="inkSet(this,false)">'+Object.entries(inkModes).map(([key,name])=>'<option value="'+key+'" '+(inkMode()===key?'selected':'')+'>'+name+'</option>').join('')+'</select><select aria-label="かく て" onchange="inkSet(this,true)"><option value="right">右手</option><option value="left" '+(inkLeft()?'selected':'')+'>左手</option></select></div>'
+ return '<div class="inkTools"><select aria-label="かきかたを えらぶ" onchange="inkSet(this,false)">'+Object.entries(inkModes).map(([key,name])=>'<option value="'+key+'" '+(inkMode()===key?'selected':'')+'>'+name+'</option>').join('')+'</select><select aria-label="かく て" onchange="inkSet(this,true)"><option value="right">右手</option><option value="left" '+(inkLeft()?'selected':'')+'>左手</option></select><button type="button" class="pcLaunch" onclick="openPenCheck()">ペンチェック</button></div>'
 }
 function inkSet(node,side){
  const key=side?'inkSide':'inkMode',a=p(),old=a[key];
@@ -1519,6 +1576,7 @@ function inkLarge(e){
  return e.pointerType==='touch'&&(Math.max(w,h)>=38||w*h>=650||(e.pressure>.82&&w*h>390))
 }
 function inkGuard(e){
+ if(e.target?.closest?.('#penCheck'))return;
  const id=e.pointerId,type=e.pointerType,down=e.type==='pointerdown',end=e.type==='pointerup'||e.type==='pointercancel';
  const a=inkArea,now=performance.now(),touch=type==='touch';
  if(e.type==='click'){
@@ -1568,6 +1626,7 @@ window.addEventListener('blur',inkBlur);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inkBlur()});
 
 function html(s){
+ closePenCheck();
  inkReset();
  cancelStep();
  if(view!=='penLesson')penStop();if(view!=='traceLesson')trRun=null;
@@ -3153,6 +3212,7 @@ function renderSettings(){html(pagehead('保護者メニュー')+gradeSettingsMa
 function exportSave(){const b=new Blob([JSON.stringify(state)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='kanji-world-backup-'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function importSave(e){const file=e.target.files[0];if(!file)return;try{if(file.size>12000000)throw Error();const x=JSON.parse(await file.text());if(!validState(x))throw Error();if(!confirm('この端末の全プレイヤーの現在の記録を、このバックアップに置き換えますか？'))return;state=x;storageOK=true;save();renderSettings();$('importStatus').textContent='読み込みました。'}catch(err){$('importStatus').textContent='読み込めません。このアプリの正しいバックアップか確認してください。'}finally{e.target.value=''}}
 document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog#penCheck[open]'))return;
  if(e.target?.tagName==='SUMMARY'&&['Enter',' '].includes(e.key))return;
  if(!classIsLive())return;
  if($('updateDialog')?.open)return;
