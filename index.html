@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>かんじワールド 家庭版</title>
-<meta name="kanji-world-release" content="149|1.34.0">
+<meta name="kanji-world-release" content="150|1.34.1">
 <style>
 :root{--ink:#253c39;--muted:#607773;--paper:#fcfbf5;--cream:#f2f0e5;--green:#2b7b62;--dark:#225447;--mint:#e5f0e5;--gold:#eebd58;--blue:#dceeea;--line:#dce2d5;--shadow:0 5px 18px #34584d12}
 *{box-sizing:border-box}body{margin:0;background:#e8eee5;color:var(--ink);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-weight:600}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:3px solid #e1a934;outline-offset:3px}button:hover{filter:brightness(.97)}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.55;transform:none}.shell{max-width:1440px;margin:auto;min-height:100vh;padding:18px 32px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0 18px;border-bottom:1px solid #cbdbcd}.brand{display:flex;gap:12px;align-items:center}.brand-icon{display:grid;place-items:center;width:48px;height:48px;background:#286a56;color:#fff;border-radius:14px;font-size:28px;box-shadow:0 3px #174b3b}.brand strong{font-size:24px;letter-spacing:.03em;display:block;line-height:1.25}.brand small{font-size:12px;color:var(--muted)}.topright{display:flex;gap:8px;align-items:center}.pill{background:var(--paper);padding:9px 14px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.pill strong{color:var(--green)}.tool{font-size:13px;color:var(--muted);padding:10px}.screen{margin-top:22px}.hero{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(0,1.5fr);gap:20px;align-items:stretch}.panel{background:var(--paper);border:1px solid #d9e2d6;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.panel-body{padding:22px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.1em;font-weight:800;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4}h2{font-size:24px}h3{font-size:17px}.sub{color:var(--muted);font-size:14px;line-height:1.7}.intro{margin:5px 0 15px}.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.menu-key{min-height:89px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:10px 11px;background:#f0f2ea;border:1px solid #dae2d6;border-radius:14px;box-shadow:0 3px #dce2d6;position:relative;overflow:hidden}.menu-key.primary{background:#e1efe1;border-color:#c9ddc8;box-shadow:0 3px #c9ddc8}.menu-key.primary:nth-child(2){background:#e9ebd9;border-color:#d1d9c5;box-shadow:0 3px #d1d9c5}.menu-key.primary:nth-child(3){background:#f5e8cb;border-color:#e8dbb8;box-shadow:0 3px #e8dbb8}.key-num{font-size:13px;display:grid;place-items:center;border-radius:7px;background:#fff9;color:var(--green);height:23px;min-width:25px;font-weight:900}.menu-key strong{line-height:1.35;font-size:16px}.menu-key small{font-size:11px;color:#527063}.bottom-key{margin-top:12px;width:100%;padding:12px;background:#f0f2ea;border:1px solid #dce2d6;border-radius:12px;color:var(--green);text-align:left}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px 13px}.map-head h2{font-size:22px}.map-wrap{background:#9dd4d5;position:relative;overflow:hidden;border-top:1px solid #c5dcd4;border-bottom:1px solid #b7d5cb;min-height:240px}.map-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.map-caption{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 22px}.progress{height:10px;border-radius:20px;background:#e3e8df;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#489475,#80ad76);transition:width .25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:16px;background:var(--paper);border-radius:16px;border:1px solid var(--line)}.stat small{color:var(--muted);font-size:12px}.stat b{display:block;font-size:27px;color:#255f4f;margin-top:3px}.stat b span{font-size:13px}.footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:17px 5px 0;align-items:center;gap:8px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.back{background:#f7f8f0;border:1px solid var(--line);border-radius:11px;padding:10px 14px;white-space:nowrap}.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.grade-card{padding:22px;text-align:left;border-radius:18px;background:#fcfbf5;border:1px solid var(--line);box-shadow:var(--shadow)}.grade-card.selected{border:2px solid var(--green);background:#edf4e9}.grade-card strong{font-size:26px;display:block;margin:8px 0}.grade-card .key-num{background:#e0eee1}.grade-card p{margin:10px 0 8px}.grade-card .progress{margin-top:15px}.quiz-wrap{max-width:1000px;margin:auto}.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:13px}.quiz-top .progress{flex:1}.quiz-card{padding:26px 35px;min-height:430px;text-align:center}.q-meta{color:#3f775f;font-size:14px}.sentence{font-size:clamp(26px,5vw,48px);line-height:1.65;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;margin:20px 0 22px;letter-spacing:.025em}.target{color:#23755a;display:inline-block;border-bottom:4px solid #4b9d78;padding:0 4px;line-height:1.28}.instruction{font-size:18px;color:var(--muted);margin:7px 0 12px}.choice-grid{max-width:650px;margin:15px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:flex;align-items:center;gap:12px;border:1px solid #d5e0d5;border-radius:13px;min-height:71px;background:#f4f5ed;padding:10px 14px;box-shadow:0 3px #dce3d7;text-align:left;font-size:clamp(20px,3vw,29px)}.choice .key-num{background:#e1e8dc;flex-shrink:0}.choice.right{background:#daf0dc;border-color:#77b489;box-shadow:0 3px #acd1ac}.choice.wrong{background:#f9edcf;border-color:#eac977;box-shadow:0 3px #eadcb6}.feedback{margin:14px auto 0;max-width:650px;padding:15px;background:#edf3e8;border-radius:12px;line-height:1.7}.feedback.bad{background:#f7efda}.feedback strong{font-size:21px}.big-btn{padding:14px 24px;border-radius:13px;background:var(--green);color:white;box-shadow:0 4px #1d5c49;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:12px}.big-btn .key-num{color:#fff;background:#ffffff33}.big-btn.secondary{background:#f2e8cf;color:#785c2c;box-shadow:0 4px #e2d4b0}.quiz-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.model-area{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:15px auto}.model{height:106px;width:106px;background:linear-gradient(90deg,transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),#fff;border:2px solid #a9c2ab;display:grid;place-items:center;font-family:"UD Digi Kyokasho NK-R","教科書体","Yu Mincho",serif;font-size:72px;line-height:1;color:#223d33}.notebook{background:#f6f1e0;border:1px solid #e8dec1;max-width:650px;margin:14px auto;padding:25px;border-radius:12px;color:#817542;font-size:16px;line-height:1.8}.result{text-align:center;padding:32px}.score{font-size:64px;color:#2e8769;font-weight:900;margin:12px 0}.score small{font-size:25px}.unlocked{margin:15px auto;padding:12px;background:#fff2d0;border-radius:12px;color:#856223;max-width:680px}.list-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.kanji-card{border:1px solid var(--line);border-radius:12px;background:#f9faf4;padding:11px 7px;text-align:center;min-height:100px}.kanji-card.mastered{background:#e1f0df;border-color:#98be99}.kanji-card .kanji{font:800 35px "UD Digi Kyokasho NK-R","Yu Gothic",sans-serif;display:block}.mini{font-size:11px;color:var(--muted);margin:3px 0}.dots{display:flex;gap:3px;justify-content:center;margin:4px 0}.dot{width:9px;height:9px;background:#dbe1d7;border-radius:50%}.dot.on{background:#3b9d75}.dot.write.on{background:#d59a41}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.tab{border:1px solid var(--line);background:#f2f4ec;border-radius:10px;padding:8px 13px}.tab.active{background:#2b7b62;color:#fff;border-color:#2b7b62}.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.record-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.record-row .progress{flex:1}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}.day{min-height:35px;display:grid;place-items:center;background:#edf0e8;border-radius:7px;font-size:12px}.day.did{background:#79b28b;color:#fff}.rewards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.reward{background:#eff1e9;padding:12px;border-radius:12px;border:1px solid #dce2d6;min-height:77px}.reward.on{background:#e4f1df;border-color:#b5d2ad}.reward strong{display:block;font-size:15px;margin:4px 0}.reward small{font-size:12px;color:var(--muted)}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.profile-btn{padding:23px 14px;text-align:left;background:#f9faf3;border:1px solid var(--line);border-radius:14px}.profile-btn b{display:block;font-size:22px;margin:8px 0}.rules{line-height:1.8;max-width:850px;margin:auto}.rules section{margin:18px 0}.rules ul{padding-left:23px}.notice{color:#986023;font-size:13px;padding:10px;background:#fff2dc;border-radius:10px;margin-top:10px}.hidden{display:none!important}.center{text-align:center}.summary-list{margin:14px auto;max-width:650px;display:grid;gap:5px;text-align:left}.summary-list div{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}@media(max-width:900px){.shell{padding:13px 16px}.hero{grid-template-columns:1fr 1.15fr;gap:12px}.panel-body{padding:16px}.menu-key{min-height:78px;padding:8px}.menu-key strong{font-size:13px}.menu-key small{font-size:10px}.map-head,.map-caption{padding:13px}.list-grid{grid-template-columns:repeat(6,1fr)}}@media(max-width:720px){.top{align-items:flex-start}.brand strong{font-size:19px}.brand-icon{width:39px;height:39px;font-size:23px}.brand small,.topright .tool{display:none}.pill{font-size:12px;padding:8px}.screen{margin-top:14px}.hero{grid-template-columns:1fr}.menu-key{min-height:77px}.menu-key strong{font-size:16px}.stats{gap:8px}.stat{padding:10px}.stat b{font-size:21px}.grade-grid,.profile-grid{grid-template-columns:repeat(3,1fr)}.grade-card{padding:11px}.grade-card strong{font-size:19px}.quiz-card{padding:16px 12px;min-height:0}.choice{padding:7px 8px;min-height:60px}.model{height:84px;width:84px;font-size:54px}.list-grid{grid-template-columns:repeat(4,1fr)}.record-grid{grid-template-columns:1fr}.rewards{grid-template-columns:repeat(2,1fr)}.map-wrap{min-height:0}.pagehead h1{font-size:22px}.footer{font-size:11px}.brand{gap:6px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -518,6 +518,9 @@ body.study-mode #screen{margin:0}
 
 /* 1.24: nonblocking, bounded reading celebrations */
 .read-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none}
+@keyframes traceReadingShine{0%,100%{filter:none}35%{filter:drop-shadow(0 0 2px #eebd3e)}}
+#tracePad.trace-reading-completed #trWritten{animation:traceReadingShine .7s ease-out both}
+@media(prefers-reduced-motion:reduce){#tracePad.trace-reading-completed #trWritten{animation:none}}
 .study-meta .hero-avatar.read-cheer{animation:read-cheer .42s ease-out}
 @keyframes read-cheer{0%,100%{transform:translateY(0)}42%{transform:translateY(-6px) rotate(-5deg)}}
 .study-status.good.read-combo{border-color:#c6983b;background:#fff6d7}
@@ -883,11 +886,11 @@ body.kw126-home #screen{padding-top:4px}
   <p class="sub">これまでの学習記録や島の住民・施設は、そのまま残るよ。</p>
   <button class="big-btn" id="classGateRetry" onclick="refreshClassGate()">授業開始を確認する</button>
   <p class="mini">約5秒ごとに自動で確認します。</p>
-  <small>Ver.1.34 ひらがな・カタカナ</small>
+  <small>Ver.1.34.1 読みの魔法</small>
  </article>
 </section>
 <div class="shell" id="appShell" hidden inert><header class="top"><button class="brand" onclick="homeFromAnywhere()" aria-label="ホームへ"><span class="brand-icon">字</span><span><strong>かんじワールド</strong><small>ことばで、島をそだてよう。</small></span></button><div class="topright"><span id="classLive" class="class-live" role="status"></span><button class="pill player-pill" onclick="go('profiles')"><span id="headerHero" aria-hidden="true"></span><strong id="playerName">プレイヤー1</strong> ▾</button><button class="pill" onclick="go('grades')"><strong id="headerGrade">1年生</strong> ▾</button><a class="kw126-portal" id="kw126Portal" href="#" aria-label="ポータルへ戻る">↩ ポータル</a><button class="update-btn" id="updateButton" onclick="checkAppUpdate()">↻ アップデート</button><button class="tool" onclick="go('settings')">⚙ 保護者</button></div></header>
-<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.34 ひらがな・カタカナ</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
+<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.34.1 読みの魔法</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
 <dialog id="updateDialog" class="update-dialog" aria-labelledby="updateTitle"><h2 id="updateTitle">アップデート</h2><p id="updateText" class="sub" role="status"></p><div class="quiz-actions"><button id="updateInstall" class="big-btn" hidden>更新する</button><button class="back" onclick="document.getElementById('updateDialog').close()">とじる</button></div></dialog>
 <script>
 'use strict';
@@ -903,7 +906,7 @@ const PROFILES=['プレイヤー1','プレイヤー2','プレイヤー3','プレ
 const LEVELS=[80,160,200,202,193,191];
 
 const PROFILE_LIMIT=100, NAMED_PROFILE_MODE=true;
-const RELEASE_BUILD=149, RELEASE_VERSION='1.34.0', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
+const RELEASE_BUILD=150, RELEASE_VERSION='1.34.1', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
 function cleanPlayerName(value){return typeof value==='string'?value.trim().normalize('NFC'):''}
 function validPlayerName(value){return typeof value==='string'&&value===cleanPlayerName(value)&&Array.from(value).length>=1&&Array.from(value).length<=24&&!/[\p{Cc}\p{Cf}]/u.test(value)}
 function nameKey(value){return cleanPlayerName(value).normalize('NFKC').toLocaleLowerCase('ja')}
@@ -1222,7 +1225,7 @@ function newProfile(){return {grade:1,scope:'all',kanjiDisplay:'grade',writeMode
 function fresh(){return {v:1,active:0,profiles:PROFILES.map(newProfile)};}
 function validState(x){
  return !!(x&&x.v===1&&Number.isInteger(x.active)&&x.active>=0&&Array.isArray(x.profiles)&&x.active<x.profiles.length&&x.profiles.length>=1&&x.profiles.length<=PROFILE_LIMIT&&x.profiles.every(p=>
- p&&(p.k134===undefined||valid134(p.k134))&&(p.inKindergarten===undefined||typeof p.inKindergarten==="boolean")&&(p.hero===undefined||validHero(p.hero))&&(p.name===undefined||validPlayerName(p.name))&&Number.isInteger(p.grade)&&p.grade>=1&&p.grade<=6&&(p.scope===undefined||['basic','all'].includes(p.scope))&&(p.kanjiDisplay===undefined||['grade','ruby','all'].includes(p.kanjiDisplay))&&(p.writeMode===undefined||['hand','note'].includes(p.writeMode))&&(p.handLevel===undefined||['easy','normal','strict'].includes(p.handLevel))&&(p.handSound===undefined||typeof p.handSound==='boolean')&&(p.facilityGoal===undefined||p.facilityGoal===null||typeof p.facilityGoal==='string'&&/^g[1-6]-(0[1-9]|1[0-9]|20)$/.test(p.facilityGoal))&&(p.facilityLevels===undefined||p.facilityLevels&&typeof p.facilityLevels==='object'&&!Array.isArray(p.facilityLevels)&&Object.entries(p.facilityLevels).every(([id,l])=>/^g[1-6]-(0[1-9]|1[0-9]|20)$/.test(id)&&Number.isInteger(l)&&l>=0&&l<=5))&&(p.facilityHistory===undefined||Array.isArray(p.facilityHistory)&&p.facilityHistory.length<=40&&p.facilityHistory.every(e=>e&&typeof e.id==='string'&&/^g[1-6]-(0[1-9]|1[0-9]|20)$/.test(e.id)&&Number.isInteger(e.from)&&Number.isInteger(e.to)&&e.from>=0&&e.to<=5&&e.to>e.from&&typeof e.date==='string'))&&validResidentProfile(p)&&validSeasonProfile(p)&&validDungeonProfile(p)&&validCertProfile(p)&&validLabProfile(p)&&validStoryProfile(p)&&validBeastProfile(p)&&validExpProfile(p)&&validVaultProfile(p)&&validAdventurerProfile(p)&&validStudyPlan(p)&&validMuseumProfile(p)&&p.chars&&typeof p.chars==='object'&&!Array.isArray(p.chars)&&p.days&&typeof p.days==='object'&&!Array.isArray(p.days)&&['sessions','answers','correct'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&Object.keys(p.chars).every(k=>{
+ p&&(p.traceReadingFx===undefined||['rich','normal','light','off'].includes(p.traceReadingFx))&&(p.k134===undefined||valid134(p.k134))&&(p.inKindergarten===undefined||typeof p.inKindergarten==="boolean")&&(p.hero===undefined||validHero(p.hero))&&(p.name===undefined||validPlayerName(p.name))&&Number.isInteger(p.grade)&&p.grade>=1&&p.grade<=6&&(p.scope===undefined||['basic','all'].includes(p.scope))&&(p.kanjiDisplay===undefined||['grade','ruby','all'].includes(p.kanjiDisplay))&&(p.writeMode===undefined||['hand','note'].includes(p.writeMode))&&(p.handLevel===undefined||['easy','normal','strict'].includes(p.handLevel))&&(p.handSound===undefined||typeof p.handSound==='boolean')&&(p.facilityGoal===undefined||p.facilityGoal===null||typeof p.facilityGoal==='string'&&/^g[1-6]-(0[1-9]|1[0-9]|20)$/.test(p.facilityGoal))&&(p.facilityLevels===undefined||p.facilityLevels&&typeof p.facilityLevels==='object'&&!Array.isArray(p.facilityLevels)&&Object.entries(p.facilityLevels).every(([id,l])=>/^g[1-6]-(0[1-9]|1[0-9]|20)$/.test(id)&&Number.isInteger(l)&&l>=0&&l<=5))&&(p.facilityHistory===undefined||Array.isArray(p.facilityHistory)&&p.facilityHistory.length<=40&&p.facilityHistory.every(e=>e&&typeof e.id==='string'&&/^g[1-6]-(0[1-9]|1[0-9]|20)$/.test(e.id)&&Number.isInteger(e.from)&&Number.isInteger(e.to)&&e.from>=0&&e.to<=5&&e.to>e.from&&typeof e.date==='string'))&&validResidentProfile(p)&&validSeasonProfile(p)&&validDungeonProfile(p)&&validCertProfile(p)&&validLabProfile(p)&&validStoryProfile(p)&&validBeastProfile(p)&&validExpProfile(p)&&validVaultProfile(p)&&validAdventurerProfile(p)&&validStudyPlan(p)&&validMuseumProfile(p)&&p.chars&&typeof p.chars==='object'&&!Array.isArray(p.chars)&&p.days&&typeof p.days==='object'&&!Array.isArray(p.days)&&['sessions','answers','correct'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&Object.keys(p.chars).every(k=>{
  const c=p.chars[k];return KANJI_MAP.has(k)&&c&&['read','write'].every(m=>{const z=c[m];return z&&['streak','correct','wrong','due'].every(n=>Number.isFinite(z[n])&&z[n]>=0)&&z.streak<=2&&(z.lastWord===undefined||z.lastWord===null||typeof z.lastWord==='string')})&&typeof c.mastered==='boolean'&&(c.practice===undefined||(c.practice&&Number.isFinite(c.practice.tries)&&Number.isFinite(c.practice.correct)&&c.practice.tries>=c.practice.correct&&c.practice.correct>=0))&&(c.words===undefined||(c.words&&typeof c.words==='object'&&!Array.isArray(c.words)&&Object.entries(c.words).every(([w,a])=>w.length<=30&&Array.isArray(a)&&a.length===6&&a.every(v=>Number.isFinite(v)&&v>=0))));
  })&&Object.values(p.days).every(n=>Number.isFinite(n)&&n>=0)));
 }
@@ -1757,6 +1760,7 @@ function html(s){
  inkReset();
  cancelStep();
  if(view!=='penLesson')penStop();if(view!=='traceLesson')trRun=null;
+ if(traceReadingCanvas&&!(view==='traceLesson'&&trRun?.done&&s.includes('kwPrize')))traceReadingStop();
  const previous=studyRenderedView,same=previous===view,sy=window.scrollY,sx=window.scrollX;
  if(readAdvance&&(view!=='quiz'||session!==readAdvance.s||session.idx!==readAdvance.idx))readCancelAdvance();
  if(readFxCanvas&&(view!==readFxView||session!==readFxOwner))readFxStop();
@@ -2105,6 +2109,95 @@ function prizeFinish(t,fresh){
  <button onclick="roomList()">いちらんへ</button></div></section>`)
 }
 
+// Ver.1.34.1: accepted kanji strokes only; independent of grading/rewards.
+const TRACE_READING_MODES=['rich','normal','light','off'];
+function traceReadingSetting(){const a=p();return TRACE_READING_MODES.includes(a.traceReadingFx)?a.traceReadingFx:(a.readEffects==='off'?'off':a.readEffects==='light'?'light':'normal')}
+function traceReadingSet(mode){if(!TRACE_READING_MODES.includes(mode)||!classCanLearn())return;const a=p(),old=a.traceReadingFx;a.traceReadingFx=mode;if(!save()){if(old===undefined)delete a.traceReadingFx;else a.traceReadingFx=old}traceReadingStop();renderSettings()}
+function traceReadingSettingsMarkup(){return '<h3>なぞり書き・読みの演出</h3><div class="write-settings">'+TRACE_READING_MODES.map(m=>'<button class="tab '+(traceReadingSetting()===m?'active':'')+'" onclick="traceReadingSet(\''+m+'\')">'+({rich:'豪華',normal:'標準',light:'軽量',off:'オフ'}[m])+'</button>').join('')+'</div>'}
+function traceReadingList(k){
+ const c=KANJI_MAP.get(k);if(!c)return [];
+ const clean=(v,kind)=>String(v||'').split('・').map(s=>s.replace(/[()（）]/g,'').trim()).filter(s=>kind==='on'?/^[ァ-ヺー]+$/.test(s):/^[ぁ-ゖー]+$/.test(s)).map(text=>({text,kind}));
+ const list=[...clean(c.on,'on'),...clean(c.kun,'kun')];
+ return list.filter((r,i)=>list.findIndex(q=>q.text===r.text&&q.kind===r.kind)===i)
+}
+function traceReadingNext(run,otherThan=null){
+ if(!run.readingHistory)run.readingHistory={bag:[],last:null};
+ const h=run.readingHistory;
+ if(!h.bag.length){
+  h.bag=traceReadingList(run.k);
+  for(let i=h.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[h.bag[i],h.bag[j]]=[h.bag[j],h.bag[i]]}
+  if(h.bag.length>1&&h.bag[0].text===h.last)[h.bag[0],h.bag[1]]=[h.bag[1],h.bag[0]];
+ }
+ let j=otherThan?h.bag.findIndex(a=>a.kind!==otherThan.kind&&a.text!==otherThan.text):0;
+ if(j<0&&otherThan)j=h.bag.findIndex(a=>a.text!==otherThan.text);
+ if(j<0||!h.bag.length)return null;
+ const r=h.bag.splice(j,1)[0];h.last=r.text;return r
+}
+let traceReadingCanvas=null,traceReadingCtx=null,traceReadingItems=[],traceReadingRaf=0,traceReadingOwner=null,traceReadingView='';
+function traceReadingStop(){
+ if(traceReadingRaf)cancelAnimationFrame(traceReadingRaf);
+ traceReadingRaf=0;traceReadingItems=[];traceReadingOwner=null;traceReadingView='';traceReadingCanvas?.remove();traceReadingCanvas=null;traceReadingCtx=null;
+}
+function traceReadingMotionMode(){
+ return document.hidden||!classCanLearn()||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':traceReadingSetting()
+}
+function traceReadingStart(){
+ if(!traceReadingCanvas){
+  traceReadingCanvas=document.createElement('canvas');traceReadingCanvas.className='read-fx-canvas';traceReadingCanvas.id='trace-reading-fx';traceReadingCanvas.setAttribute('aria-hidden','true');
+  document.body.append(traceReadingCanvas);traceReadingCtx=traceReadingCanvas.getContext('2d');if(!traceReadingCtx){traceReadingStop();return false}
+  const dpr=Math.min(1.5,devicePixelRatio||1);traceReadingCanvas.width=Math.round(innerWidth*dpr);traceReadingCanvas.height=Math.round(innerHeight*dpr);traceReadingCtx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ traceReadingOwner=p();traceReadingView=view;
+ return true
+}
+function traceReadingEmit(run,origin,pad,final=false,fifth=false){
+ try{
+  const mode=traceReadingMotionMode();if(mode==='off'||!origin||!pad||!Number.isFinite(origin.x+origin.y))return;
+  const first=traceReadingNext(run);if(!first||!traceReadingStart())return;
+  const r=pad.getBoundingClientRect(),readings=[first];
+  if(final&&mode!=='light'&&pad.id==='tracePad')pad.classList.add('trace-reading-completed');
+  if(final){const other=traceReadingNext(run,first);if(other)readings.push(other)}
+  const x=Math.max(2,Math.min(innerWidth-2,origin.x)),y=Math.max(2,Math.min(innerHeight-2,origin.y)),born=performance.now();
+  const ctx=traceReadingCtx, clamp=(n,a,b)=>Math.min(Math.max(a,n),Math.max(a,b));
+  readings.forEach((read,i)=>{
+   const color=read.kind==='on'?['#2868b7','#4165bc','#7653b7'][Math.floor(Math.random()*3)]:['#21804c','#b56b19','#c24874'][Math.floor(Math.random()*3)];
+   let size=Math.max(22,Math.min(final?34:30,r.width*.09));
+   ctx.font='700 '+size+'px system-ui,sans-serif';
+   const maxWidth=Math.max(70,Math.min(240,innerWidth-28));
+   if(ctx.measureText(read.text).width>maxWidth)size=Math.max(16,size*maxWidth/ctx.measureText(read.text).width);
+   ctx.font='700 '+size+'px system-ui,sans-serif';const half=ctx.measureText(read.text).width/2+7;
+   let dir=x>r.left+r.width*.52?1:-1;
+   if(x+dir*75<half||x+dir*75>innerWidth-half)dir*=-1;
+   if(i%2)dir*=-1;
+   const dx=clamp(x+dir*(60+Math.random()*44+i*18),half,innerWidth-half)-x;
+   const dy=clamp(y-55-Math.random()*27-i*25,size+6,innerHeight-size-6)-y;
+   traceReadingItems.push({kind:'word',text:read.text,color,size,x,y,dx,dy,born,life:(final?1200:1080)+Math.random()*160});
+  });
+  const n=mode==='light'?0:mode==='rich'?(fifth?30:final?22:12):(fifth?16:final?12:5);
+  for(let i=0;i<n;i++){const angle=Math.random()*Math.PI*2,d=25+Math.random()*(final?83:50);traceReadingItems.push({kind:'star',color:['#efb92f','#f7d76b','#71b9ee','#83c997'][i%4],size:2+Math.random()*4,x,y,dx:Math.cos(angle)*d,dy:Math.sin(angle)*d-20,born,life:470+Math.random()*380})}
+  // Keep rapid writing responsive; reserve capacity for the newest reading.
+  while(traceReadingItems.filter(v=>v.kind==='word').length>8){const j=traceReadingItems.findIndex(v=>v.kind==='word');traceReadingItems.splice(j,1)}
+  while(traceReadingItems.length>92){const j=traceReadingItems.findIndex(v=>v.kind==='star');traceReadingItems.splice(j<0?0:j,1)}
+  if(!traceReadingRaf)traceReadingRaf=requestAnimationFrame(traceReadingFrame)
+ }catch(e){traceReadingStop()}
+}
+function traceReadingFrame(now){
+ traceReadingRaf=0;
+ if(!traceReadingCanvas||traceReadingOwner!==p()||traceReadingView!==view||traceReadingMotionMode()==='off'||$('appShell')?.hidden||$('appShell')?.inert){traceReadingStop();return}
+ const ctx=traceReadingCtx;ctx.clearRect(0,0,innerWidth,innerHeight);
+ traceReadingItems=traceReadingItems.filter(a=>{
+  const u=Math.max(0,(now-a.born)/a.life);if(u>=1)return false;
+  const ease=1-(1-u)*(1-u);ctx.save();ctx.translate(a.x+a.dx*ease,a.y+a.dy*ease+(a.kind==='star'?24*u*u:0));ctx.globalAlpha=Math.min(1,(1-u)*3.8);ctx.fillStyle=a.color;
+  if(a.kind==='word'){const sc=.70+Math.min(1,u*5)*.35;ctx.scale(sc,sc);ctx.font='700 '+a.size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#ffffff';ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeText(a.text,0,0);ctx.fillText(a.text,0,0)}
+  else{ctx.beginPath();for(let j=0;j<8;j++){const ang=j*Math.PI/4,r=j%2?a.size*.24:a.size;const x=Math.cos(ang)*r,y=Math.sin(ang)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill()}
+  ctx.restore();return true
+ });
+ if(traceReadingItems.length)traceReadingRaf=requestAnimationFrame(traceReadingFrame);else traceReadingStop();
+}
+window.addEventListener('resize',traceReadingStop,{passive:true});
+window.addEventListener('pagehide',traceReadingStop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)traceReadingStop()});
+
 let trRun=null;
 function trCount(k){
  const v=p().schoolTrace?.[k];return Number.isInteger(v)&&v>=0&&v<=5?v:0
@@ -2129,7 +2222,8 @@ function trGrade(g,raw,level){
 function trOpen(tab=0,again=false){
  if(!classCanLearn()||!(view==='schoolCard'||(again&&view==='traceLesson'&&trRun?.done)))return;
  const k=roomKey,n=trCount(k),stage=Math.min(5,n+1);
- const t=trRun={k,owner:p(),tab,stage,paths:HW_PATHS[k].map(penGeometry),ink:[],active:null,done:false,hint:false};
+ const history=again&&trRun?.k===k&&trRun.owner===p()?trRun.readingHistory:null;
+ const t=trRun={k,owner:p(),tab,stage,paths:HW_PATHS[k].map(penGeometry),ink:[],active:null,done:false,hint:false,readingHistory:history};
  view='traceLesson';
  html(`<section class="room127 penLesson trBox"><header>${heroImage('yama')}<h1>${k}　なぞりがき</h1><button onclick="trBack()">← もどる</button></header>
  <div class="penBody"><svg id="tracePad" viewBox="0 0 109 109" role="img" aria-label="${k}を なぞる ます">
@@ -2164,7 +2258,7 @@ function trOpen(tab=0,again=false){
  pad.onpointerup=e=>{
   if(t.active!==e.pointerId)return;
   t.active=null;if(!allowed())return;
-  add(e);$('trLive').setAttribute('points','');trAccept(t)
+  add(e);$('trLive').setAttribute('points','');trAccept(t,{x:e.clientX,y:e.clientY})
  };
  pad.onpointercancel=pad.onlostpointercapture=e=>{if(t.active===e.pointerId&&trRun===t)trCancel()};
 }
@@ -2196,16 +2290,15 @@ function trDraw(msg,movie=false){
 }
 function trUndo(all=false){
  const t=trRun;if(!t||t.done||t.active!==null)return;
- if(all)t.ink=[];else t.ink.pop();t.hint=false;trDraw('もう いちど かこう。')
+ if(all)t.ink=[];else t.ink.pop();traceReadingStop();t.hint=false;trDraw('もう いちど かこう。')
 }
-function trAccept(t){
+function trAccept(t,origin){
  if(t!==trRun||t.done||t.owner!==p()||!classCanLearn())return;
  const err=trGrade(t.paths[t.ink.length],t.raw,handLevel());
  if(err){t.hint=true;trDraw(err);return}
  t.ink.push(t.live);t.hint=false;trDraw(t.ink.length===t.paths.length-1?'あと ひとかく！':'いいね！');
- const [x,y]=t.paths[t.ink.length-1].points.at(-1);
- const pad=$('tracePad').getBoundingClientRect();
- if(typeof window.requestAnimationFrame==='function'&&readFxMode()!=='off')readFxBurst(pad.left+x*pad.width/109,pad.top+y*pad.height/109,readFxMode()==='light'?2:5)
+ const final=t.ink.length===t.paths.length;
+ traceReadingEmit(t,origin,$('tracePad'),final,final&&trCount(t.k)===4)
  if(t.ink.length!==t.paths.length)return;
  t.done=true;trCommit(t)
 }
@@ -2866,14 +2959,23 @@ function bindHandCanvas(h,k){
    s.push(x);drawHandStroke(ctx,[last,x],n,'#233a30',n*.015);
   }
  });
- function finish(e,cancel=false){if(h.active!==e.pointerId)return;if(cancel)h.strokes.pop();else{const s=h.strokes[h.strokes.length-1],x=point(e);if(s&&hwDist(s[s.length-1],x)>.002)s.push(x)}h.active=null;try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}catch(err){}paintHand(canvas,h,k);handStatus(h);if(!cancel)scheduleInk(h,k)}
+ function finish(e,cancel=false){if(h.active!==e.pointerId)return;if(cancel)h.strokes.pop();else{const s=h.strokes[h.strokes.length-1],x=point(e);if(s&&hwDist(s[s.length-1],x)>.002)s.push(x)}h.active=null;try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}catch(err){}paintHand(canvas,h,k);handStatus(h);
+ if(!cancel){
+  try{if(h.trace&&(view==='kanjiDetail'||(view==='quiz'&&session?.phase==='practice'))&&classCanLearn()){
+   const i=h.strokes.length-1,guide=HW_PATHS[k]?.[i];
+   if(guide&&h.strokes[i]?.length>1&&!trGrade(penGeometry(guide),h.strokes[i].flatMap(([x,y])=>[x*218,y*218]),handLevel())){
+    h.k=k;traceReadingEmit(h,{x:e.clientX,y:e.clientY},canvas,i===HW_PATHS[k].length-1)
+   }
+  }}catch(e){traceReadingStop()}
+  scheduleInk(h,k)
+ }}
  canvas.addEventListener('pointerup',e=>finish(e));
  canvas.addEventListener('pointercancel',e=>finish(e,true));
  canvas.addEventListener('lostpointercapture',e=>finish(e,true));
 }
 function handEdit(clear=false){
  const a=activeHandSurface;if(!a||!a.canvas.isConnected||a.h.pending||a.h.active!==null)return;
- cancelStep();if(clear)a.h.strokes=[];else a.h.strokes.pop();a.h.status='';paintHand(a.canvas,a.h,a.k);handStatus(a.h);a.canvas.focus({preventScroll:true});
+ cancelStep();traceReadingStop();if(clear)a.h.strokes=[];else a.h.strokes.pop();a.h.status='';paintHand(a.canvas,a.h,a.k);handStatus(a.h);a.canvas.focus({preventScroll:true});
 }
 function handMarkup(h,book=false){
  return '<div class="hand-input">'+inkTools()+'<div class="hand-pad-wrap"><canvas id="handCanvas" class="hand-pad" width="420" height="420" tabindex="0" aria-label="漢字を指やペンで書く入力欄"></canvas><div class="hand-meta"><span id="handCount">0画</span><span>'+HW_LEVEL_LABEL[handLevel()]+'</span></div></div>'+
@@ -3398,7 +3500,7 @@ function showKanji(k){
 function repeatSession(){if(session){if(session.planRun)go('studyPlan');else if(session.storyId)showStoryEpisode(session.storyId);else if(session.certId)showCertStage(session.certId);else if(session.dgId)showDungeonStage(session.dgId);else if(session.beastFocus)startBeast(session.beastFocus,session.mode,session.beastDailyFrom);else if(session.mode==='facility')startFacility(session.focusFacility);else if(session.mode==='season'){const q=SEASON_MAP.get(session.seasonId);if(seasonTask(q.id)?.completed)openSeasonMonth(q.month);else startSeasonQuest(q.id)}else if(session.mode==='quest'){if(p().resTasks?.[session.questId]?.completed)go('quests');else startQuest(session.questId)}else start(session.mode,session.focusK||null)}}
 function renderRecords(){const profile=p(),now=new Date(),year=now.getFullYear(),month=now.getMonth(),first=new Date(year,month,1),count=new Date(year,month+1,0).getDate();const cal=['日','月','火','水','木','金','土'].map(x=>'<div class="mini center">'+x+'</div>').join('')+Array(first.getDay()).fill('<div></div>').join('')+Array.from({length:count},(_,i)=>{const k=dateKey(new Date(year,month,i+1));return '<div class="day '+(profile.days[k]?'did':'')+'" title="'+(profile.days[k]||0)+'問">'+(i+1)+'</div>'}).join('');html(pagehead('がんばりの足あと')+musHomeBlock()+planHomeBlock()+advHomeBlock()+expHomeBlock()+vaultHomeBlock()+beastHomeBlock()+storyHomeBlock()+labHomeBlock()+certHomeBlock()+'<div class="stats" style="margin:0 0 15px"><div class="stat"><small>正答数</small><b>'+profile.correct+' / '+profile.answers+' <span>問</span></b></div><div class="stat"><small>正答率</small><b>'+(profile.answers?Math.round(100*profile.correct/profile.answers):0)+'<span>%</span></b></div><div class="stat"><small>完了した練習</small><b>'+profile.sessions+' <span>回</span></b></div></div><div class="record-grid"><section class="panel panel-body"><h2>学年別マスター</h2>'+[1,2,3,4,5,6].map(g=>'<div class="record-row"><b>'+g+'年生</b>'+bar(mastered(g),LEVELS[g-1])+'<span>'+mastered(g)+' / '+LEVELS[g-1]+'</span></div>').join('')+'</section><section class="panel panel-body"><h2>'+year+'年 '+(month+1)+'月</h2><div class="days">'+cal+'</div><p class="sub intro">● 緑の日は、練習した日。　通算 '+Object.keys(profile.days).length+' 日</p></section></div>')}
 function renderRules(){html(pagehead('遊び方')+'<section class="panel panel-body"><h2>漢字の歴史博物館</h2><p>ホームの2から6つの展示室へ。説明を読んで2問に挑戦しよう。1〜4またはボタンで答えよう。両方の問いに一度以上正解すると展示が登録されるよ。Escで一覧に戻れるよ。</p></section>'+'<section class="panel panel-body"><h2>じぶんの漢字学習計画</h2><p>ホームの1から、今日のおすすめ・週の目標・習得マップ・ふり返り・学びの記録を開けます。読み書きの目標は毎週、自分で選ぼう。休んでも過去の記録は消えません。</p></section>'+'<section class="panel panel-body"><h2>ふたりの冒険者育成</h2><p>Yで育成画面へ。これまでの学びで、二人が同じ経験値（XP）を得てLv.100まで成長するよ。職業・称号・バッジを選ぼう。学習スキルから練習へ行けるよ。協力技は問題中の考え方ヒント（認定試験は対象外）。答え・採点・得点の倍率は変えません。冬服・夏服は育成画面の立ち絵で変えられます。</p></section>'+'<section class="panel panel-body"><h2>漢字の宝物コレクション</h2><p>Zで宝物図鑑へ。探検スタンプ・物語・ダンジョン・施設の成果で240点の宝物を発見できるよ。これまでの成果も反映されます。冒険拠点では、たな6か所・家具2か所に発見した宝物をかざれます。各学年の宝物を10点集めると、その学年の部屋のもようが使えるよ。宝物は何度でもかざり直せます。</p></section>'+'<section class="panel panel-body"><h2>漢字の大冒険マップ</h2><p>Xで探検へ。矢印やテンキー2・4・6・8で歩く、または施設をタップして向かおう。施設のとなりでEnter。120か所それぞれ読み2問・書き2問に挑戦し、3問正解でスタンプ。1エリア20か所でメダル、全120で大探検マスター。初めて行く施設が未発展でも挑戦できるよ。途中から再開でき、通常の漢字の学習記録も進みます。</p></section>'+'<section class="panel panel-body"><h2>漢字の生きもの図鑑</h2><p>Nで図鑑へ。1026字それぞれの生きものに出会い、読み・書きと異なる語句の練習で育てよう。最終段階は3つの別の日の正解で達成（Ver.1.15から記録）。日替わり観察をしなくても育つよ。日替わりは各日の最初に観察を開くと登録されるよ。</p></section>'+'<section class="panel panel-body"><h2>漢字の冒険物語</h2><p>Oで物語へ。謎を解いて、読み3問・書き2問の試練に挑戦。4問以上で宝物を獲得できます。途中でやめても、答えは保存されます。</p></section><section class="panel panel-body"><h2>漢字・ことばの研究所</h2><p>Kで研究所へ。6研究室の問題に数字キー・タッチで答えよう。8問以上で研究カード、全問正解で金の星。途中から再開・復習ができます。</p></section><div class="panel panel-body rules"><section><h2>1. れんしゅうする</h2><ul><li>読み：9個のひらがなから、線のついた語句全体の読みを一文字ずつ作ろう。テンキーの1〜9（上から7・8・9、4・5・6、1・2・3）または画面の文字ボタンを押してね。使った文字は消え、最後の文字で自動採点。Backspaceで一文字もどす。0で「わからない」。長い読みは途中で文字のボタンが入れ替わるよ。</li><li>書き取り：□に入る漢字を画面に手書きして自動判定（手動の判定もできるよ）。Backspaceで一画戻す、Deleteで全部消す、0でわからない。ホームのTで手書き／ノートを切り替える。ノートでは従来通りEnterでお手本、Yで○、Nでもう一度。</li><li>ミックス：読みと書きを交互に10問。</li><li>復習：復習時期を迎えた漢字（ない場合は苦手や未学習の漢字）を優先する。</li><li>読みは答え合わせのあと自動で次の問題へ。正解の読みが別の正解の途中までと同じときは「けってい」で確定できるよ。自動送りがオンなら、書き取りも判定のあとに次へ進むよ。Escでホームへ戻る。Backspaceは入力した文字を消すキー。Tab・Enterで画面のボタンも操作できる。</li></ul></section><section><h2>2. マスターする</h2><p>同じ漢字について、異なる語句の読みを2回連続で正解し、異なる語句の書き取りも2回連続で正解すると、その漢字がマスターになるよ。各語句の正答数も図鑑に記録されるよ。間違えた力はもう一度練習しよう。マスター済みの印と島の建物はなくならないよ。</p></section><section><h2>3. 島をそだてる</h2><p>6つのエリアに20施設ずつ、全部で120施設あるよ。解放漢字をマスターするとLv.1が誕生。関連漢字と学年マスター率を達成するとLv.5まで発展するよ。Iで島、Lで施設図鑑、Qで目標施設の練習。図鑑から発展させたい施設を選べるよ。休んでも施設はなくならないよ。</p></section><section><h2>4. 住民と冒険する</h2><p>施設が建つと住民が来るよ。Vで住民図鑑、好きな住民をあいぼうにできるよ。正解で1XP（同じ語句・出題形式は1日1回）、住民のお願いは5・7・10XP、日替わり依頼は3XP。Jで依頼を選ぼう。まちがえた問題はあとから再挑戦できるよ。住民は休んでもいなくならないよ。Lv.5は90XPで達成。まだ住民がいないときの日替わり報酬は、最初に出会う住民に渡すよ。</p></section><section><h2>5. 四季のイベント</h2><p>Eで季節イベントへ。1〜12月に10依頼ずつ、全部で120依頼。各依頼の5問を正解するとスタンプと初回5XP（上限まで）がもらえ、月の10依頼を達成すると記念品を獲得できるよ。今月以外もいつでも挑戦・復習できるよ。月が変わっても成果は消えない。記念品12種類で四季の漢字マスター！　イベント画面の左右キーで月を切り替えられるよ。</p></section><section><h2>保護者の方へ</h2><p>現行の教育漢字1,026字（1年80・2年160・3年200・4年202・5年193・6年191字）と、'+QUESTION_COUNT.toLocaleString()+'語句・例文を収録しています。各字の音訓を掲載し、各字に最低2つの具体的な文脈での用例を用意しました。一般的な読み方が1種類だけの場合は異なる実在語句で練習します。全語句モードと基本モード（学年内の語を優先し、必要に応じ発展語を含む）を切り替えられます。読みの問題はテンキー9文字パズル式です。手書きは1,026字の筆画テンプレートを比較するオフライン認識です。認識できない場合は誤答扱いにしません。ノートは自己採点です。図鑑で筆順・なぞり書きの練習ができます。厳しい判定では筆順も参考にしますが、認識には限界があり、教師による字形評価と同等ではありません。記録は利用しているブラウザに保存されます。保護者メニューからバックアップを保存できます。</p><p class="sub">手書き筆画データ：<a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener noreferrer">KanjiVG</a> © Ulrich Apel and contributors（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>）。SVGの筆画パスをポリラインに変換・量子化。改変した筆画データも同ライセンスで提供。文字認識処理と学習記録は端末内で完結します。</p><p class="sub">学年配当：文部科学省「小学校学習指導要領（平成29年告示）」別表　学年別漢字配当表。照合データ：mimneko/kanji-data（教育漢字.csv）。</p><p class="sub">音訓・語句データ：<a href="https://github.com/st-man-hori/kyoiku-kanji-api" target="_blank" rel="noopener noreferrer">kyoiku-kanji-api</a>（Kanji alive に基づく CC BY 4.0）。元データ：<a href="https://kanjialive.com/credits/" target="_blank" rel="noopener noreferrer">Kanji alive</a>。読み・語句の選択、補足語句、出題形式・例文の付加等を改変。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。</p><p class="sub">一部の例文：Tatoeba.org and its contributors (<a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener noreferrer">CC BY 2.0 FR</a>)。各例文の出典番号から原文と作者を確認できます。その他は学習用に作成した例文（語句の意味を調べる練習文を含む）です。自動選定・作成した例文を含み、全例文の人による校閲は未実施です。</p></section></div>')}
-function renderSettings(){html(pagehead('保護者メニュー')+gradeSettingsMarkup()+'<div class="panel panel-body rules"><h2>ペンと利き手</h2>'+inkTools()+'<p class="sub">おまかせでは、ペンを離してから約2秒間、指の入力を休みます。手を画面に置いて書くときは「ペンせんよう」を選んでください。線が出ない場合は「ゆびで かく」に戻せます。利き手の反対側に操作ボタンを配置します。</p><h2>書き取りの設定</h2><p class="sub">このプレイヤーの設定</p><div class="write-settings">'+['hand','note'].map(m=>'<button class="tab '+(m===currentWriteMode()?'active':'')+'" onclick="setWriteMode(\''+m+'\')">'+(m==='hand'?'手書き':'ノート')+'</button>').join('')+'</div><h3>手書き判定</h3><div class="write-settings">'+Object.keys(HW_LEVEL_LABEL).map(l=>'<button class="tab '+(l===handLevel()?'active':'')+'" onclick="setHandLevel(\''+l+'\')">'+HW_LEVEL_LABEL[l]+'</button>').join('')+'</div><p class="sub">「きびしい」は画数と筆順も確認。認識できないときは誤答にせず書き直しを促します。</p><button class="back" onclick="setHandSound('+(p().handSound===false?'true':'false')+')">正解音：'+(p().handSound===false?'オフ':'オン')+' ⇄</button><button class="back" onclick="setResMotion('+(p().resMotion===false?'true':'false')+')">住民の動き：'+(p().resMotion===false?'オフ':'オン')+' ⇄</button><h2 style="margin-top:20px">自動送りと読みの設定</h2><p class="sub">オンにすると、なぞり書きや解答後に自動で進みます。手書きは必要な画数を書いて約1秒後に判定します。まちがえたときは答えを長めに表示します。</p><button class="back" onclick="setReadAuto('+(readAutoEnabled()?'false':'true')+')">問題・なぞり書きの自動送り：'+(readAutoEnabled()?'オン':'オフ')+' ⇄</button><h3>星・紙吹雪の演出</h3><div class="write-settings">'+['normal','light','off'].map(m=>'<button class="tab '+(readEffectsMode()===m?'active':'')+'" onclick="setReadEffects(\''+m+'\')">'+({normal:'通常',light:'軽量',off:'オフ'}[m])+'</button>').join('')+'</div><h2 style="margin-top:20px">学習記録の管理</h2><p class="sub intro">この端末の全プレイヤーの記録をJSONファイルで保存・復元できます。名前と学習記録は外部へ送信されません。バックアップには全プレイヤーの名前と記録が含まれます。</p><div class="quiz-actions"><button class="big-btn" onclick="exportSave()">バックアップを保存</button><button class="big-btn secondary" onclick="document.getElementById(\'importFile\').click()">バックアップを読み込む</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importSave(event)"></div><p class="notice">読み込みを実行すると、現在の全員分の記録がファイルの内容に置き換わります。先にバックアップを保存してください。</p><p class="sub intro" id="importStatus"></p></div>')}
+function renderSettings(){html(pagehead('保護者メニュー')+gradeSettingsMarkup()+'<div class="panel panel-body rules"><h2>ペンと利き手</h2>'+inkTools()+'<p class="sub">おまかせでは、ペンを離してから約2秒間、指の入力を休みます。手を画面に置いて書くときは「ペンせんよう」を選んでください。線が出ない場合は「ゆびで かく」に戻せます。利き手の反対側に操作ボタンを配置します。</p><h2>書き取りの設定</h2><p class="sub">このプレイヤーの設定</p><div class="write-settings">'+['hand','note'].map(m=>'<button class="tab '+(m===currentWriteMode()?'active':'')+'" onclick="setWriteMode(\''+m+'\')">'+(m==='hand'?'手書き':'ノート')+'</button>').join('')+'</div><h3>手書き判定</h3><div class="write-settings">'+Object.keys(HW_LEVEL_LABEL).map(l=>'<button class="tab '+(l===handLevel()?'active':'')+'" onclick="setHandLevel(\''+l+'\')">'+HW_LEVEL_LABEL[l]+'</button>').join('')+'</div><p class="sub">「きびしい」は画数と筆順も確認。認識できないときは誤答にせず書き直しを促します。</p><button class="back" onclick="setHandSound('+(p().handSound===false?'true':'false')+')">正解音：'+(p().handSound===false?'オフ':'オン')+' ⇄</button><button class="back" onclick="setResMotion('+(p().resMotion===false?'true':'false')+')">住民の動き：'+(p().resMotion===false?'オフ':'オン')+' ⇄</button><h2 style="margin-top:20px">自動送りと読みの設定</h2><p class="sub">オンにすると、なぞり書きや解答後に自動で進みます。手書きは必要な画数を書いて約1秒後に判定します。まちがえたときは答えを長めに表示します。</p><button class="back" onclick="setReadAuto('+(readAutoEnabled()?'false':'true')+')">問題・なぞり書きの自動送り：'+(readAutoEnabled()?'オン':'オフ')+' ⇄</button><h3>星・紙吹雪の演出</h3><div class="write-settings">'+['normal','light','off'].map(m=>'<button class="tab '+(readEffectsMode()===m?'active':'')+'" onclick="setReadEffects(\''+m+'\')">'+({normal:'通常',light:'軽量',off:'オフ'}[m])+'</button>').join('')+'</div>'+traceReadingSettingsMarkup()+'<h2 style="margin-top:20px">学習記録の管理</h2><p class="sub intro">この端末の全プレイヤーの記録をJSONファイルで保存・復元できます。名前と学習記録は外部へ送信されません。バックアップには全プレイヤーの名前と記録が含まれます。</p><div class="quiz-actions"><button class="big-btn" onclick="exportSave()">バックアップを保存</button><button class="big-btn secondary" onclick="document.getElementById(\'importFile\').click()">バックアップを読み込む</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importSave(event)"></div><p class="notice">読み込みを実行すると、現在の全員分の記録がファイルの内容に置き換わります。先にバックアップを保存してください。</p><p class="sub intro" id="importStatus"></p></div>')}
 function exportSave(){const b=new Blob([JSON.stringify(state)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='kanji-world-backup-'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function importSave(e){const file=e.target.files[0];if(!file)return;try{if(file.size>12000000)throw Error();const x=JSON.parse(await file.text());if(!validState(x))throw Error();if(!confirm('この端末の全プレイヤーの現在の記録を、このバックアップに置き換えますか？'))return;state=x;storageOK=true;save();renderSettings();$('importStatus').textContent='読み込みました。'}catch(err){$('importStatus').textContent='読み込めません。このアプリの正しいバックアップか確認してください。'}finally{e.target.value=''}}
 document.addEventListener('keydown',e=>{
