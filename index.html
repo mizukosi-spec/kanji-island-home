@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>かんじワールド 家庭版</title>
-<meta name="kanji-world-release" content="155|1.34.6">
+<meta name="kanji-world-release" content="156|1.34.7">
 <style>
 :root{--ink:#253c39;--muted:#607773;--paper:#fcfbf5;--cream:#f2f0e5;--green:#2b7b62;--dark:#225447;--mint:#e5f0e5;--gold:#eebd58;--blue:#dceeea;--line:#dce2d5;--shadow:0 5px 18px #34584d12}
 *{box-sizing:border-box}body{margin:0;background:#e8eee5;color:var(--ink);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-weight:600}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:3px solid #e1a934;outline-offset:3px}button:hover{filter:brightness(.97)}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.55;transform:none}.shell{max-width:1440px;margin:auto;min-height:100vh;padding:18px 32px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0 18px;border-bottom:1px solid #cbdbcd}.brand{display:flex;gap:12px;align-items:center}.brand-icon{display:grid;place-items:center;width:48px;height:48px;background:#286a56;color:#fff;border-radius:14px;font-size:28px;box-shadow:0 3px #174b3b}.brand strong{font-size:24px;letter-spacing:.03em;display:block;line-height:1.25}.brand small{font-size:12px;color:var(--muted)}.topright{display:flex;gap:8px;align-items:center}.pill{background:var(--paper);padding:9px 14px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.pill strong{color:var(--green)}.tool{font-size:13px;color:var(--muted);padding:10px}.screen{margin-top:22px}.hero{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(0,1.5fr);gap:20px;align-items:stretch}.panel{background:var(--paper);border:1px solid #d9e2d6;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.panel-body{padding:22px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.1em;font-weight:800;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,38px);line-height:1.4}h2{font-size:24px}h3{font-size:17px}.sub{color:var(--muted);font-size:14px;line-height:1.7}.intro{margin:5px 0 15px}.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.menu-key{min-height:89px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:10px 11px;background:#f0f2ea;border:1px solid #dae2d6;border-radius:14px;box-shadow:0 3px #dce2d6;position:relative;overflow:hidden}.menu-key.primary{background:#e1efe1;border-color:#c9ddc8;box-shadow:0 3px #c9ddc8}.menu-key.primary:nth-child(2){background:#e9ebd9;border-color:#d1d9c5;box-shadow:0 3px #d1d9c5}.menu-key.primary:nth-child(3){background:#f5e8cb;border-color:#e8dbb8;box-shadow:0 3px #e8dbb8}.key-num{font-size:13px;display:grid;place-items:center;border-radius:7px;background:#fff9;color:var(--green);height:23px;min-width:25px;font-weight:900}.menu-key strong{line-height:1.35;font-size:16px}.menu-key small{font-size:11px;color:#527063}.bottom-key{margin-top:12px;width:100%;padding:12px;background:#f0f2ea;border:1px solid #dce2d6;border-radius:12px;color:var(--green);text-align:left}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 22px 13px}.map-head h2{font-size:22px}.map-wrap{background:#9dd4d5;position:relative;overflow:hidden;border-top:1px solid #c5dcd4;border-bottom:1px solid #b7d5cb;min-height:240px}.map-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.map-caption{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 22px}.progress{height:10px;border-radius:20px;background:#e3e8df;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#489475,#80ad76);transition:width .25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:16px;background:var(--paper);border-radius:16px;border:1px solid var(--line)}.stat small{color:var(--muted);font-size:12px}.stat b{display:block;font-size:27px;color:#255f4f;margin-top:3px}.stat b span{font-size:13px}.footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:17px 5px 0;align-items:center;gap:8px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.back{background:#f7f8f0;border:1px solid var(--line);border-radius:11px;padding:10px 14px;white-space:nowrap}.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.grade-card{padding:22px;text-align:left;border-radius:18px;background:#fcfbf5;border:1px solid var(--line);box-shadow:var(--shadow)}.grade-card.selected{border:2px solid var(--green);background:#edf4e9}.grade-card strong{font-size:26px;display:block;margin:8px 0}.grade-card .key-num{background:#e0eee1}.grade-card p{margin:10px 0 8px}.grade-card .progress{margin-top:15px}.quiz-wrap{max-width:1000px;margin:auto}.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:13px}.quiz-top .progress{flex:1}.quiz-card{padding:26px 35px;min-height:430px;text-align:center}.q-meta{color:#3f775f;font-size:14px}.sentence{font-size:clamp(26px,5vw,48px);line-height:1.65;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;margin:20px 0 22px;letter-spacing:.025em}.target{color:#23755a;display:inline-block;border-bottom:4px solid #4b9d78;padding:0 4px;line-height:1.28}.instruction{font-size:18px;color:var(--muted);margin:7px 0 12px}.choice-grid{max-width:650px;margin:15px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:flex;align-items:center;gap:12px;border:1px solid #d5e0d5;border-radius:13px;min-height:71px;background:#f4f5ed;padding:10px 14px;box-shadow:0 3px #dce3d7;text-align:left;font-size:clamp(20px,3vw,29px)}.choice .key-num{background:#e1e8dc;flex-shrink:0}.choice.right{background:#daf0dc;border-color:#77b489;box-shadow:0 3px #acd1ac}.choice.wrong{background:#f9edcf;border-color:#eac977;box-shadow:0 3px #eadcb6}.feedback{margin:14px auto 0;max-width:650px;padding:15px;background:#edf3e8;border-radius:12px;line-height:1.7}.feedback.bad{background:#f7efda}.feedback strong{font-size:21px}.big-btn{padding:14px 24px;border-radius:13px;background:var(--green);color:white;box-shadow:0 4px #1d5c49;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:12px}.big-btn .key-num{color:#fff;background:#ffffff33}.big-btn.secondary{background:#f2e8cf;color:#785c2c;box-shadow:0 4px #e2d4b0}.quiz-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.model-area{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:15px auto}.model{height:106px;width:106px;background:linear-gradient(90deg,transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d7ded5 50%,transparent calc(50% + .5px)),#fff;border:2px solid #a9c2ab;display:grid;place-items:center;font-family:"UD Digi Kyokasho NK-R","教科書体","Yu Mincho",serif;font-size:72px;line-height:1;color:#223d33}.notebook{background:#f6f1e0;border:1px solid #e8dec1;max-width:650px;margin:14px auto;padding:25px;border-radius:12px;color:#817542;font-size:16px;line-height:1.8}.result{text-align:center;padding:32px}.score{font-size:64px;color:#2e8769;font-weight:900;margin:12px 0}.score small{font-size:25px}.unlocked{margin:15px auto;padding:12px;background:#fff2d0;border-radius:12px;color:#856223;max-width:680px}.list-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.kanji-card{border:1px solid var(--line);border-radius:12px;background:#f9faf4;padding:11px 7px;text-align:center;min-height:100px}.kanji-card.mastered{background:#e1f0df;border-color:#98be99}.kanji-card .kanji{font:800 35px "UD Digi Kyokasho NK-R","Yu Gothic",sans-serif;display:block}.mini{font-size:11px;color:var(--muted);margin:3px 0}.dots{display:flex;gap:3px;justify-content:center;margin:4px 0}.dot{width:9px;height:9px;background:#dbe1d7;border-radius:50%}.dot.on{background:#3b9d75}.dot.write.on{background:#d59a41}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.tab{border:1px solid var(--line);background:#f2f4ec;border-radius:10px;padding:8px 13px}.tab.active{background:#2b7b62;color:#fff;border-color:#2b7b62}.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.record-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.record-row .progress{flex:1}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}.day{min-height:35px;display:grid;place-items:center;background:#edf0e8;border-radius:7px;font-size:12px}.day.did{background:#79b28b;color:#fff}.rewards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.reward{background:#eff1e9;padding:12px;border-radius:12px;border:1px solid #dce2d6;min-height:77px}.reward.on{background:#e4f1df;border-color:#b5d2ad}.reward strong{display:block;font-size:15px;margin:4px 0}.reward small{font-size:12px;color:var(--muted)}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.profile-btn{padding:23px 14px;text-align:left;background:#f9faf3;border:1px solid var(--line);border-radius:14px}.profile-btn b{display:block;font-size:22px;margin:8px 0}.rules{line-height:1.8;max-width:850px;margin:auto}.rules section{margin:18px 0}.rules ul{padding-left:23px}.notice{color:#986023;font-size:13px;padding:10px;background:#fff2dc;border-radius:10px;margin-top:10px}.hidden{display:none!important}.center{text-align:center}.summary-list{margin:14px auto;max-width:650px;display:grid;gap:5px;text-align:left}.summary-list div{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}@media(max-width:900px){.shell{padding:13px 16px}.hero{grid-template-columns:1fr 1.15fr;gap:12px}.panel-body{padding:16px}.menu-key{min-height:78px;padding:8px}.menu-key strong{font-size:13px}.menu-key small{font-size:10px}.map-head,.map-caption{padding:13px}.list-grid{grid-template-columns:repeat(6,1fr)}}@media(max-width:720px){.top{align-items:flex-start}.brand strong{font-size:19px}.brand-icon{width:39px;height:39px;font-size:23px}.brand small,.topright .tool{display:none}.pill{font-size:12px;padding:8px}.screen{margin-top:14px}.hero{grid-template-columns:1fr}.menu-key{min-height:77px}.menu-key strong{font-size:16px}.stats{gap:8px}.stat{padding:10px}.stat b{font-size:21px}.grade-grid,.profile-grid{grid-template-columns:repeat(3,1fr)}.grade-card{padding:11px}.grade-card strong{font-size:19px}.quiz-card{padding:16px 12px;min-height:0}.choice{padding:7px 8px;min-height:60px}.model{height:84px;width:84px;font-size:54px}.list-grid{grid-template-columns:repeat(4,1fr)}.record-grid{grid-template-columns:1fr}.rewards{grid-template-columns:repeat(2,1fr)}.map-wrap{min-height:0}.pagehead h1{font-size:22px}.footer{font-size:11px}.brand{gap:6px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -1027,11 +1027,11 @@ dialog[open]{max-height:94dvh;overflow:auto}
   <p class="sub">これまでの学習記録や島の住民・施設は、そのまま残るよ。</p>
   <button class="big-btn" id="classGateRetry" onclick="refreshClassGate()">授業開始を確認する</button>
   <p class="mini">約5秒ごとに自動で確認します。</p>
-  <small>Ver.1.34.6 ことばずかん</small>
+  <small>Ver.1.34.7 オープニング刷新</small>
  </article>
 </section>
 <div class="shell" id="appShell" hidden inert><header class="top"><button class="brand" onclick="homeFromAnywhere()" aria-label="ホームへ"><span class="brand-icon">字</span><span><strong>かんじワールド</strong><small>ことばで、島をそだてよう。</small></span></button><div class="topright"><span id="classLive" class="class-live" role="status"></span><button class="pill player-pill" onclick="go('profiles')"><span id="headerHero" aria-hidden="true"></span><strong id="playerName">プレイヤー1</strong> ▾</button><button class="pill" onclick="go('grades')"><strong id="headerGrade">1年生</strong> ▾</button><a class="kw126-portal" id="kw126Portal" href="#" aria-label="ポータルへ戻る">↩ ポータル</a><button class="update-btn" id="updateButton" onclick="checkAppUpdate()">↻ アップデート</button><button class="tool" onclick="go('settings')">⚙ 保護者</button></div></header>
-<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.34.6 ことばずかん</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
+<main id="screen" class="screen"></main><footer class="footer"><span>かんじワールド · Ver.1.34.7 オープニング刷新</span><span id="storageStatus">この端末に記録を保存</span></footer></div>
 <dialog id="updateDialog" class="update-dialog" aria-labelledby="updateTitle"><h2 id="updateTitle">アップデート</h2><p id="updateText" class="sub" role="status"></p><div class="quiz-actions"><button id="updateInstall" class="big-btn" hidden>更新する</button><button class="back" onclick="document.getElementById('updateDialog').close()">とじる</button></div></dialog>
 <script>
 'use strict';
@@ -1047,7 +1047,7 @@ const PROFILES=['プレイヤー1','プレイヤー2','プレイヤー3','プレ
 const LEVELS=[80,160,200,202,193,191];
 
 const PROFILE_LIMIT=100, NAMED_PROFILE_MODE=true;
-const RELEASE_BUILD=155, RELEASE_VERSION='1.34.6', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
+const RELEASE_BUILD=156, RELEASE_VERSION='1.34.7', PUBLIC_APP_URL='https://mizukosi-spec.github.io/kanji-island-home/';
 function cleanPlayerName(value){return typeof value==='string'?value.trim().normalize('NFC'):''}
 function validPlayerName(value){return typeof value==='string'&&value===cleanPlayerName(value)&&Array.from(value).length>=1&&Array.from(value).length<=24&&!/[\p{Cc}\p{Cf}]/u.test(value)}
 function nameKey(value){return cleanPlayerName(value).normalize('NFKC').toLocaleLowerCase('ja')}
@@ -6388,5 +6388,116 @@ for(const c of DATA)c.words.forEach((q,i)=>{
 try{const stored=localStorage.getItem(KEY);if(stored){const obj=JSON.parse(stored);if(validState(obj))state=obj;else storageOK=false;}}catch(e){storageOK=false}
 startClassGate();
 
+</script>
+<script>
+/* Ver.1.34.7 — approved opening A. The original learning and save logic is untouched. */
+(() => {
+'use strict';
+const shell=document.getElementById('appShell');
+if(!shell||document.getElementById('kanji-opening'))return;
+const style=document.createElement('style');
+style.textContent=`
+#kanji-opening{position:fixed;inset:0;z-index:1100;display:flex;align-items:flex-start;justify-content:center;overflow:auto;overscroll-behavior:contain;background:#082750;color:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#kanji-opening[hidden]{display:none!important}
+html.kanji-opening-visible,html.kanji-opening-visible body{overflow:hidden!important}
+#kanji-opening .opening-cover{position:relative;flex:none;width:min(100%,calc((100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*941/1672),941px);width:min(100%,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*941/1672),941px);aspect-ratio:941/1672;margin:auto}
+#kanji-opening .opening-art{display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#kanji-opening .opening-art img{display:block;width:100%;height:auto;pointer-events:none}
+#kanji-opening .opening-menu{display:contents}
+#kanji-opening .opening-hit{position:absolute;display:block;min-width:0;min-height:0;border:0;border-radius:6px;background:transparent!important;color:transparent!important;font-size:0;padding:0;box-shadow:none;transform:none!important;touch-action:manipulation;cursor:pointer}
+#kanji-opening .opening-hit:hover{background:#fff3!important;filter:none}
+#kanji-opening .opening-hit:focus-visible{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 6px #092750}
+#kanji-opening .opening-hit:active{background:#132d5570!important}
+#kanji-opening .opening-version{position:absolute;bottom:1.2%;left:50%;transform:translateX(-50%);padding:2px 8px;color:#fff7dc;background:#092b57e8;border-radius:5px;font-weight:800;font-size:clamp(10px,2vh,14px);line-height:1.25;white-space:nowrap;pointer-events:none}
+#kanji-opening .opening-fallback{display:none;width:min(92%,420px);margin:auto;padding:20px;border:3px solid #e0bd55;border-radius:12px;background:#fff6e0;color:#092750;text-align:center}
+#kanji-opening .opening-fallback h1{font-size:clamp(24px,5vw,34px);margin:0 0 8px}
+#kanji-opening .opening-fallback button{display:block;width:100%;min-height:44px;margin:8px 0;padding:8px;border:2px solid #a88135;border-radius:7px;color:#10233d;background:#fffdf4;font-weight:800}
+#kanji-opening .opening-fallback button:first-of-type{background:#f6cc50}
+#kanji-opening .opening-fallback .opening-version{position:static;transform:none;display:inline-block;margin:3px auto}
+#kanji-opening.image-unavailable .opening-cover{display:none}
+#kanji-opening.image-unavailable .opening-fallback{display:block}
+@media (orientation:landscape) and (min-width:480px),(orientation:portrait) and (max-width:350px),(orientation:portrait) and (max-height:620px){
+ #kanji-opening .opening-cover{display:grid;width:min(94vw,440px);aspect-ratio:auto;gap:8px;padding:10px;box-sizing:border-box}
+ #kanji-opening .opening-art{height:auto;aspect-ratio:941/1020;border:2px solid #edc75b;border-radius:4px}
+ #kanji-opening .opening-menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(5px,1vh,12px);align-items:stretch}
+ #kanji-opening .opening-hit{position:static!important;width:100%!important;height:auto!important;grid-column:span 2;min-height:clamp(44px,9vh,68px);padding:4px 6px;font-size:clamp(18px,3vw,31px);font-weight:900;line-height:1.2;color:#10233d!important;background:linear-gradient(#fffdf2,#f1ddae)!important;border:3px solid #22231b;border-radius:8px;box-shadow:inset 0 0 0 2px #fff6d0,inset 0 0 0 4px #c2954a,0 2px 0 #04162e;white-space:nowrap}
+ #kanji-opening .opening-hit[data-opening-action=start]{background:linear-gradient(#fff0a2,#f9cc42,#dca520)!important;box-shadow:inset 0 0 0 2px #fff3a5,inset 0 0 0 4px #b07a20,0 2px 0 #04162e}
+ #kanji-opening .opening-hit[data-opening-action=guide],#kanji-opening .opening-hit[data-opening-action=settings]{grid-column:span 1;font-size:clamp(15px,2.4vw,24px)}
+ #kanji-opening .opening-hit:hover{filter:brightness(1.04);background:linear-gradient(#fffdf2,#f1ddae)!important}
+ #kanji-opening .opening-hit[data-opening-action=start]:hover{background:linear-gradient(#fff0a2,#f9cc42,#dca520)!important}
+ #kanji-opening .opening-hit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ #kanji-opening .opening-version{position:static;grid-column:span 2;transform:none;text-align:center;background:transparent;padding:2px;font-size:12px}
+}
+@media (orientation:landscape) and (min-width:480px){
+ #kanji-opening .opening-cover{grid-template-columns:minmax(0,1.12fr) minmax(182px,.88fr);align-items:center;gap:clamp(8px,2.3vw,32px);width:min(95vw,calc((100vh - 24px)*1.62),1120px);width:min(95vw,calc((100dvh - 24px)*1.62),1120px);padding:10px}
+ #kanji-opening .opening-art{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+}
+@media (orientation:portrait) and (max-width:350px),(orientation:portrait) and (max-height:620px){
+ #kanji-opening .opening-art{width:min(100%,max(220px,calc((100vh - 250px)*941/1020)));width:min(100%,max(220px,calc((100dvh - 250px)*941/1020)));justify-self:center}
+ #kanji-opening .opening-hit{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#kanji-opening *{transition:none!important;animation:none!important}}
+`;
+document.head.append(style);
+const root=document.createElement('section');root.id='kanji-opening';root.hidden=true;root.setAttribute('aria-label','かんじワールド 1026字の冒険');root.setAttribute('role','region');
+const cover=document.createElement('div');cover.className='opening-cover';
+const art=document.createElement('div');art.className='opening-art';
+const img=document.createElement('img');img.alt='1026字の冒険。みなみちゃんとやまちゃんが、海に囲まれた漢字の島々をめぐる。';img.draggable=false;img.width=941;img.height=1672;img.addEventListener('error',()=>root.classList.add('image-unavailable'));img.src=new URL('opening-1347.png',document.baseURI).href;art.append(img);cover.append(art);
+const menu=document.createElement('div');menu.className='opening-menu';cover.append(menu);
+const fallback=document.createElement('div');fallback.className='opening-fallback';fallback.innerHTML='<h1>かんじワールド</h1><p>漢字を学び、島をめぐろう！</p>';
+const config=[['start','はじめから',7.2,61.2,85.6,8.1],['continue','つづきから',7.2,70.2,85.6,6.8],['load','記録を読みこむ',7.2,77.9,85.6,6.9],['guide','遊び方',7.3,85.9,41.8,7.1],['settings','設定',50.7,85.9,41.6,7.1]];
+let finished=false;
+const blocked=()=>shell.hidden||shell.inert||!!document.documentElement.dataset.schoolHolidayGate||typeof classCanLearn==='function'&&!classCanLearn();
+const locked=new Map();
+function lockBehind(){for(const el of shell.children){if(el===root||el.tagName==='SCRIPT'||el.tagName==='DIALOG')continue;if('inert' in el&&!locked.has(el)){locked.set(el,el.inert);el.inert=true}}}
+function unlockBehind(){for(const [el,old] of locked)el.inert=old;locked.clear()}
+function sync(){const visible=!finished&&!blocked();root.hidden=!visible;document.documentElement.classList.toggle('kanji-opening-visible',visible);if(visible)lockBehind();else unlockBehind()}
+function focusArea(selector){const el=document.querySelector(selector);if(!el)return;el.scrollIntoView({block:'nearest',inline:'nearest'});if(el.matches('button,input,select'))el.focus({preventScroll:true})}
+function activate(action){
+ if(finished||blocked())return;
+ if(!config.some(x=>x[0]===action))return;
+ finished=true;sync();
+ try{
+  if(action==='start'||action==='continue'){
+   // Never create, reset, or automatically select a learner. Use the existing choice form.
+   go('profiles');
+   if(action==='start')focusArea('#playerForm');
+   else if(document.querySelector('.school-profile-card.current .profile-btn'))focusArea('.school-profile-card.current .profile-btn');
+   else focusArea('.school-profile-card .profile-btn');
+  }else if(action==='load'||action==='settings'){
+   // The existing import control has its original validation and explicit replacement confirmation.
+   go('settings');
+   if(action==='load')focusArea('button[onclick*="importFile"]');
+  }else if(action==='guide'){
+   // The existing help contains all learning modes. It is also available before selecting a learner.
+   view='rules';renderRules();
+  }
+ }catch(error){finished=false;sync();console.error('Opening navigation:',error)}
+}
+for(const [action,label,x,y,w,h] of config){
+ const button=document.createElement('button');button.type='button';button.className='opening-hit';button.textContent=label;button.dataset.openingAction=action;button.setAttribute('aria-label',label);button.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';button.addEventListener('click',()=>activate(action));menu.append(button);
+ const alt=document.createElement('button');alt.type='button';alt.textContent=label;alt.dataset.openingAction=action;alt.addEventListener('click',()=>activate(action));fallback.append(alt);
+}
+for(const parent of [menu,fallback]){const v=document.createElement('div');v.className='opening-version';v.textContent='Ver.'+RELEASE_VERSION;parent.append(v)}
+root.append(cover,fallback);shell.append(root);
+const observer=new MutationObserver(sync);observer.observe(shell,{attributes:true,attributeFilter:['hidden','inert']});observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-school-holiday-gate']});sync();
+window.addEventListener('keydown',event=>{
+ if(root.hidden||blocked()||document.querySelector('dialog[open]')||event.ctrlKey||event.altKey||event.metaKey||event.isComposing)return;
+ const key=event.key;
+ if(key==='Tab'||/^F(?:[1-9]|1[0-2])$/.test(key))return;
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
+  event.preventDefault();event.stopImmediatePropagation();
+  const buttons=Array.from(root.querySelectorAll(root.classList.contains('image-unavailable')?'.opening-fallback button':'.opening-hit'));
+  const i=buttons.indexOf(document.activeElement),delta=(key==='ArrowUp'||key==='ArrowLeft')?-1:1;
+  buttons[i<0?0:(i+delta+buttons.length)%buttons.length]?.focus({preventScroll:true});return;
+ }
+ if((key==='Enter'||key===' ')&&root.contains(document.activeElement)&&document.activeElement?.tagName==='BUTTON'){
+  event.stopImmediatePropagation();if(event.repeat)event.preventDefault();return;
+ }
+ if(key==='Enter'&&!event.repeat){event.preventDefault();event.stopImmediatePropagation();activate('start');return}
+ // Keep opening-screen keys from triggering the hidden learning screen.
+ event.stopImmediatePropagation();if(key!=='Shift'&&key!=='Control'&&key!=='Alt'&&key!=='Meta')event.preventDefault();
+},true);
+})();
 </script>
 </body></html>
