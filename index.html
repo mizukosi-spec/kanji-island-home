@@ -6447,7 +6447,7 @@ const menu=document.createElement('div');menu.className='opening-menu';cover.app
 const fallback=document.createElement('div');fallback.className='opening-fallback';fallback.innerHTML='<h1>かんじワールド</h1><p>漢字を学び、島をめぐろう！</p>';
 const config=[['start','はじめから',7.2,61.2,85.6,8.1],['continue','つづきから',7.2,70.2,85.6,6.8],['load','記録を読みこむ',7.2,77.9,85.6,6.9],['guide','遊び方',7.3,85.9,41.8,7.1],['settings','設定',50.7,85.9,41.6,7.1]];
 let finished=false;
-const blocked=()=>shell.hidden||shell.inert||!!document.documentElement.dataset.schoolHolidayGate||typeof classCanLearn==='function'&&!classCanLearn();
+const blocked=()=>shell.hidden||shell.inert||typeof classCanLearn==='function'&&!classCanLearn();
 const locked=new Map();
 function lockBehind(){for(const el of shell.children){if(el===root||el.tagName==='SCRIPT'||el.tagName==='DIALOG')continue;if('inert' in el&&!locked.has(el)){locked.set(el,el.inert);el.inert=true}}}
 function unlockBehind(){for(const [el,old] of locked)el.inert=old;locked.clear()}
@@ -6480,7 +6480,7 @@ for(const [action,label,x,y,w,h] of config){
 }
 for(const parent of [menu,fallback]){const v=document.createElement('div');v.className='opening-version';v.textContent='Ver.'+RELEASE_VERSION;parent.append(v)}
 root.append(cover,fallback);shell.append(root);
-const observer=new MutationObserver(sync);observer.observe(shell,{attributes:true,attributeFilter:['hidden','inert']});observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-school-holiday-gate']});sync();
+const observer=new MutationObserver(sync);observer.observe(shell,{attributes:true,attributeFilter:['hidden','inert']});sync();
 window.addEventListener('keydown',event=>{
  if(root.hidden||blocked()||document.querySelector('dialog[open]')||event.ctrlKey||event.altKey||event.metaKey||event.isComposing)return;
  const key=event.key;
