@@ -93,6 +93,9 @@ jobs:
               s=replace(s,r'/\/kanji-island\/(?:index\.html)?$/',r'/\/kanji-island-home\/(?:index\.html)?$/')
               s=replace(s,'<title>かんじワールド</title>','<title>かんじワールド 家庭版</title>',1)
               s=replace(s,'<section id="classGate"','<section hidden id="classGate"',1)
+              # The title overlay uses the school holiday gate only in the school edition.
+              s=s.replace('||!!document.documentElement.dataset.schoolHolidayGate','')
+              s=s.replace("observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-school-holiday-gate']});",'')
               return s.replace('SCHOOL_MODE','NAMED_PROFILE_MODE')
 
           def aichi(s):
@@ -220,7 +223,7 @@ jobs:
               chrome=shutil.which('google-chrome') or shutil.which('chromium')
               require(chrome,'Chrome unavailable')
               checks={
-              'kanji-island':"""const f=q('#playerForm');if(!started&&visible(f)){q('#playerInput').value='CI家庭確認';q('#playerGrade').value='4';started=true;f.requestSubmit()}if(started&&q('#classGate').hidden&&!q('#appShell').inert&&q('#screen').innerText.includes('CI家庭確認'))ok()""",
+              'kanji-island':"""const opening=q('#kanji-opening');if(opening&&!opening.hidden){const img=opening.querySelector('.opening-art img');if(!img||!img.complete||img.naturalWidth===0)return;const start=opening.querySelector('[data-opening-action=start]');if(visible(start))start.click();return}const f=q('#playerForm');if(!started&&visible(f)){q('#playerInput').value='CI家庭確認';q('#playerGrade').value='4';started=true;f.requestSubmit()}if(started&&q('#classGate').hidden&&!q('#appShell').inert&&q('#screen').innerText.includes('CI家庭確認'))ok()""",
               'aichi-adventure':"""if(!started&&visible(q('#profileNew'))){q('#profileNew').click();started=true}if(started===true&&visible(q('#profileForm'))){q('#profileNameInput').value='CI家庭確認';started=2;q('#profileForm').requestSubmit()}if(started===2&&q('#profileOverlay').hidden&&q('#classroomOverlay').hidden&&q('#profileTop').innerText.includes('CI家庭確認'))ok()""",
               'shakai-tanken-lab':"""const f=q('#school-name-form');if(!started&&visible(f)){q('#school-name').value='CI家庭確認';started=true;f.requestSubmit()}if(started&&q('#school-gate').hidden&&!q('#app').inert&&q('#app').innerText.includes('CI家庭確認'))ok()"""
               }
@@ -261,12 +264,25 @@ jobs:
                   path=home/filename
                   require(path.is_file() and not path.is_symlink(),'Missing PWA file '+filename)
                   pwa_hash.update(filename.encode()+b'\0'+path.read_bytes()+b'\0')
+              # Versioned opening images are trusted only from the public school repository.
+              opening_assets={}
+              if kind=='kanji-island':
+                  for name in sorted(set(re.findall(r"img\.src=new URL\('(opening-[0-9]+\.png)'",out['index.html']))):
+                      path=src/name
+                      require(path.is_file() and not path.is_symlink(),'Missing approved opening '+name)
+                      data=path.read_bytes()
+                      require(data.startswith(bytes.fromhex('89504e470d0a1a0a')) and len(data)<10_000_000,'Invalid opening PNG '+name)
+                      opening_assets[name]=data
+                      pwa_hash.update(name.encode()+b'\0'+data+b'\0')
               d=hashlib.sha256((digest(out)+pwa_hash.hexdigest()).encode()).hexdigest()
               marker=home/'.home-sync-published'
               marked=marker.read_text().strip() if marker.is_file() else ''
               changed=[n for n,s in out.items() if not (home/n).is_file() or (home/n).read_bytes()!=s.encode()]
+              changed.extend(n for n,data in opening_assets.items() if not (home/n).is_file() or (home/n).read_bytes()!=data)
               publish=bool(changed) or marked!=d or os.environ.get('GITHUB_EVENT_NAME') in ['push','workflow_dispatch']
               site.mkdir(parents=True,exist_ok=False)
+              for name,data in opening_assets.items():
+                  (site/name).write_bytes(data)
               for name,s in out.items(): (site/name).write_text(s,encoding='utf-8')
               # Older already-sanitized application scripts/styles remain available to cached clients.
               if kind=='shakai-tanken-lab':
@@ -281,7 +297,9 @@ jobs:
                   shutil.copyfile(home/filename,target)
               if publish:
                   smoke(kind,site,v)
-                  for name in changed: (home/name).write_text(out[name],encoding='utf-8')
+                  for name in changed:
+                      if name in out: (home/name).write_text(out[name],encoding='utf-8')
+                      else: (home/name).write_bytes(opening_assets[name])
                   if changed:
                       subprocess.run(['git','add','--',*changed],cwd=home,check=True)
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:
